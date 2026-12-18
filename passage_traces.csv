@@ -1,0 +1,7 @@
+﻿query_id,method,passage_id,rank,score,url
+q07,baseline,p_0245498951cfa6bb,178,0.0,https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects
+q07,bilingual,p_0245498951cfa6bb,36,9.740140326365827,https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects
+q07,rewrite,p_0245498951cfa6bb,1,18.92344495595375,https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects
+q15,baseline,p_087449e78db0198e,200,0.0,https://docs.python.org/3.12/library/copy.html#module-copy
+q15,bilingual,p_087449e78db0198e,1,26.88561783830137,https://docs.python.org/3.12/library/copy.html#module-copy
+q15,rewrite,p_087449e78db0198e,38,10.852327088762953,https://docs.python.org/3.12/library/copy.html#module-copy

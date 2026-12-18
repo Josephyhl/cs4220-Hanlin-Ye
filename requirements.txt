@@ -1,0 +1,6 @@
+beautifulsoup4==4.15.0
+jieba==0.42.1
+numpy==2.3.5
+rank-bm25==0.2.2
+requests==2.34.2
+python-docx==1.2.0

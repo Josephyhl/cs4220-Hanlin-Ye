@@ -1,0 +1,15 @@
+{"query_id": "q01", "topic": "copy", "query": "为什么写了 b = a 之后，往 b 里加一个元素，a 也跟着变了？", "narrative": "Understand why b = a makes both names refer to one mutable list and why append through either name is visible through both."}
+{"query_id": "q02", "topic": "copy", "query": "为什么 a.copy() 之后，改里面的小列表，原来的列表也跟着变了？", "narrative": "Explain why a shallow copy shares nested lists and how a deep copy creates independent nested objects."}
+{"query_id": "q03", "topic": "copy", "query": "我用 [[0] * 3] * 3 建了一个二维列表，为什么改一个格子，三行都变了？", "narrative": "Explain repeated references to one row and show how to create independent rows with a comprehension or loop."}
+{"query_id": "q04", "topic": "lists", "query": "怎么把 [3, 4] 里的元素加到 [1, 2] 后面？为什么 append() 得到了 [1, 2, [3, 4]]？", "narrative": "Explain that append adds its argument as one item and show how extend adds individual elements."}
+{"query_id": "q05", "topic": "lists", "query": "怎么删掉列表最后一个元素，同时拿到被删掉的值？", "narrative": "Find an operation that removes and returns the final list item, such as pop() with no index."}
+{"query_id": "q06", "topic": "dictionaries", "query": "字典里没有这个键的时候，怎么返回 0，也不报 KeyError？", "narrative": "Look up a key with an explicit default of zero when it is missing, such as dict.get(key, 0)."}
+{"query_id": "q07", "topic": "dictionaries", "query": "遍历字典的时候，怎么一次拿到键和值？", "narrative": "Show iteration over dict.items() with both key and value available in the loop."}
+{"query_id": "q08", "topic": "dictionaries", "query": "怎么判断一个键在不在字典里？比如它的值是 0，也应该算存在。", "narrative": "Test key membership independently of the truthiness of the stored value, using key in d."}
+{"query_id": "q09", "topic": "copy", "query": "dict.copy() 之后，为什么往新字典里的列表加东西，旧字典也跟着变了？", "narrative": "Explain why dictionary shallow copies share mutable values and how nested changes propagate."}
+{"query_id": "q10", "topic": "dictionaries", "query": "dict.get() 和 setdefault() 都能给默认值，哪个会顺便把缺失的键加进去？", "narrative": "Identify setdefault as the operation that inserts a missing key with the supplied default."}
+{"query_id": "q11", "topic": "lists", "query": "列表里同一个数字出现好几次，怎么只删掉第一次出现的那个？", "narrative": "Show removal of the first matching value using list.remove(value), distinguishing a value from an index."}
+{"query_id": "q12", "topic": "lists", "query": "为什么写 a = a.sort() 后 a 变成 None 了？怎么保留排好序的列表？", "narrative": "Explain that list.sort modifies in place and returns None, and show use of a.sort() without assignment or sorted(a)."}
+{"query_id": "q13", "topic": "lists", "query": "怎么从列表里取最后三个元素，同时保留原来的列表？", "narrative": "Show a negative-index slice such as a[-3:] that produces a new list without modifying the original."}
+{"query_id": "q14", "topic": "dictionaries", "query": "怎么把另一个字典的键和值加进当前字典？同名的键用新的值。", "narrative": "Show dict.update or an equivalent in-place merge with later values overwriting existing keys."}
+{"query_id": "q15", "topic": "copy", "query": "复制一个里面有列表的字典，怎样保证改副本里的列表不会影响原来的？", "narrative": "Explain and demonstrate deepcopy for a dictionary containing mutable nested objects. A shallow copy alone is insufficient."}

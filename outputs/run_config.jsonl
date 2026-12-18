@@ -1,0 +1,1 @@
+{"implementation": "rank-bm25 BM25Okapi", "k1": 1.5, "b": 0.75, "top_k": 10, "tokenizer": "jieba + lowercase English identifiers and numbers", "query_weighting": "one concatenation, token repetitions retained", "indexed_fields": ["section", "text"], "passages_sha256": "fc6e75b902dead7dedcb5434b12111ae755ee55e5a7ad12c2e48a919e7def5a0"}

@@ -1,0 +1,145 @@
+﻿query_id,passage_id,grade,reason,url,section,text,evaluation_pool
+q02,p_087449e78db0198e,2,The explanation contrasts retained references with recursive deep copies of contained objects.,https://docs.python.org/3.12/library/copy.html#module-copy,copy — Shallow and deep copy operations,"The difference between shallow and deep copying is only relevant for compound
+objects (objects that contain other objects, like lists or class instances):
+
+A shallow copy constructs a new compound object and then (to the extent
+possible) inserts references into it to the objects found in the original.
+
+A deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.
+
+Two problems often exist with deep copy operations that don’t exist with shallow
+copy operations:
+
+Recursive objects (compound objects that, directly or indirectly, contain a
+reference to themselves) may cause a recursive loop.
+
+Because deep copy copies everything it may copy too much, such as data
+which is intended to be shared between copies.
+
+The deepcopy() function avoids these problems by:
+
+keeping a memo dictionary of objects already copied during the current
+copying pass; and
+
+letting user-defined classes override the copying operation or the set of
+components copied.
+
+This module does not copy types like module, method, stack trace, stack frame,
+file, socket, window, or any similar types.  It does “copy” functions and
+classes (shallow and deeply), by returning the original object unchanged; this
+is compatible with the way these are treated by the pickle module.
+
+Shallow copies of dictionaries can be made using dict.copy() , and
+of lists by assigning a slice of the entire list, for example, copied_list = original_list[:] .
+
+Classes can use the same interfaces to control copying that they use to control
+pickling.  See the description of module pickle for information on these
+methods.  In fact, the copy module uses the registered
+pickle functions from the copyreg module.",outside the fixed top-10 pool
+q04,p_112c22034f76696a,2,The example shows append() producing a nested list and explicitly recommends extend() for its individual elements.,https://www.programiz.com/python-programming/methods/list/append#sequence,Example: Adding Sequences to a List,"animals = ['cat', 'dog', 'rabbit']
+wild_animals = ['tiger', 'fox']
+
+# Appending wild_animals list to animals
+animals.append(wild_animals)
+
+print(animals)
+
+Output
+
+['cat', 'dog', 'rabbit', ['tiger', 'fox']]
+
+In the program, a single item ( wild_animals list) is added to the animals list. If you need to append the items of a sequence (rather than the sequence itself) to the list, use the extend() method .
+
+Also Read:
+
+Python List insert() - Insert an item at a specified index.",outside the fixed top-10 pool
+q13,p_1b51891e296c026d,2,The example selects the final three values with squares[-3:] and states that slicing returns a new list.,https://docs.python.org/zh-cn/3.12/tutorial/introduction.html#lists,3.1.3.列表,"Python 支持多种 复合 数据类型，可将不同值组合在一起。最常用的 列表 ，是用方括号标注，逗号分隔的一组值。 列表 可以包含不同类型的元素，但一般情况下，各个元素的类型相同：
+
+>>> squares = [1, 4, 9, 16, 25]
+>>> squares
+[1, 4, 9, 16, 25]
+
+和字符串（及其他内置 sequence 类型）一样，列表也支持索引和切片：
+
+>>> squares[0]  # 索引操作将返回条目
+1
+>>> squares[-1]
+25
+>>> squares[-3:]  # 切片操作将返回一个新列表
+[9, 16, 25]
+
+列表还支持合并操作：
+
+>>> squares + [36, 49, 64, 81, 100]
+[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+
+与 immutable 字符串不同, 列表是 mutable 类型，其内容可以改变：
+
+>>> cubes = [1, 8, 27, 65, 125]  # 这里有点问题
+>>> 4 ** 3  # 4 的立方是 64，不是 65！
+64
+>>> cubes[3] = 64  # 替换错误的值
+>>> cubes
+[1, 8, 27, 64, 125]
+
+你也可以在通过使用 list.append() 方法 ，在列表末尾添加新条目（我们将在后面介绍更多相关的方法）:
+
+>>> cubes.append(216)  # 添加 6 的立方
+>>> cubes.append(7 ** 3)  # 和 7 的立方
+>>> cubes
+[1, 8, 27, 64, 125, 216, 343]
+
+Python 中的简单赋值绝不会复制数据。 当你将一个列表赋值给一个变量时，该变量将引用 现有的列表 。你通过一个变量对列表所做的任何更改都会被引用它的所有其他变量看到。:
+
+>>> rgb = [""Red"", ""Green"", ""Blue""]
+>>> rgba = rgb
+>>> id(rgb) == id(rgba)  # 它们指向同一个对象
+True
+>>> rgba.append(""Alph"")
+>>> rgb
+[""Red"", ""Green"", ""Blue"", ""Alph""]
+
+切片操作返回包含请求元素的新列表。以下切片操作会返回列表的 浅拷贝 :
+
+>>> correct_rgba = rgba[:]
+>>> correct_rgba[-1] = ""Alpha""
+>>> correct_rgba
+[""Red"", ""Green"", ""Blue"", ""Alpha""]
+>>> rgba
+[""Red"", ""Green"", ""Blue"", ""Alph""]
+
+为切片赋值可以改变列表大小，甚至清空整个列表：
+
+>>> letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+>>> letters
+['a', 'b', 'c', 'd', 'e', 'f', 'g']
+>>> # 替换一些值
+>>> letters[2:5] = ['C', 'D', 'E']
+>>> letters
+['a', 'b', 'C', 'D', 'E', 'f', 'g']
+>>> # 现在移除它们
+>>> letters[2:5] = []
+>>> letters
+['a', 'b', 'f', 'g']
+>>> # 通过用一个空列表替代所有元素来清空列表
+>>> letters[:] = []
+>>> letters
+[]
+
+内置函数 len() 也支持列表：
+
+>>> letters = ['a', 'b', 'c', 'd']
+>>> len(letters)
+4
+
+还可以嵌套列表（创建包含其他列表的列表），例如：
+
+>>> a = ['a', 'b', 'c']
+>>> n = [1, 2, 3]
+>>> x = [a, n]
+>>> x
+[['a', 'b', 'c'], [1, 2, 3]]
+>>> x[0]
+['a', 'b', 'c']
+>>> x[0][1]
+'b'",outside the fixed top-10 pool

@@ -1,0 +1,580 @@
+﻿query_id,passage_id,grade,reason,origin,language,section,url,text
+q07,p_cb3e465ff091a648,1,Explains a loop over values but not both keys and values.,main,zh,实例 2：遍历字典中的值,https://www.runoob.com/python3/python3-att-dictionary-values.html,可以通过 for 循环遍历 values() 返回的视图。
+q07,p_d11c5e5956b3b66c,1,"Identifies iterable items() views, but leaves pair unpacking to the learner.",main,zh,注意事项,https://www.runoob.com/python3/python3-att-dictionary-items.html,"返回的是视图： items() 不会直接返回列表，也不会创建一份独立的键值对列表副本。
+
+支持动态更新： 修改原字典后，视图会反映最新内容。
+
+不支持索引： 不能使用 dict.items()[0] ，需要时可转换为列表。
+
+遍历时避免修改字典大小： 在遍历视图期间新增或删除键值对，可能引发 RuntimeError 或导致遍历结果不完整。
+
+保留插入顺序： Python 3.7 及以上版本保证字典按照键的插入顺序进行遍历。
+
+如果需要遍历字典并删除符合条件的键，可以先创建键值对列表副本："
+q07,p_116fb696ad1c24d6,2,Directly identifies items() with a for loop as a way to get both keys and values.,main,zh,实例 2：遍历字典的键和值,https://www.runoob.com/python3/python3-att-dictionary-items.html,items() 最常见的用途是配合 for 循环，同时获取字典的键和值。
+q07,p_6d2f570b23d71f1e,1,"Explains accessing values alone, leaving the associated keys unanswered.",main,zh,总结,https://www.runoob.com/python3/python3-att-dictionary-values.html,"Python 字典的 values() 方法用于获取字典中的所有值，并返回一个动态的 dict_values 视图对象。
+
+它常用于遍历字典值、统计数值总和、判断某个值是否存在，以及将字典值转换为列表等场景。
+
+在实际开发中，如果只需要遍历或读取字典中的值，可以直接使用 values() ；如果需要保留当前值的列表副本，则可以使用 list(d.values()) 。"
+q07,p_00f4b527bf006acf,2,Explains items() pairs and explicitly says the view supports for-loop traversal.,main,zh,返回值,https://www.runoob.com/python3/python3-att-dictionary-items.html,"返回一个 dict_items 视图对象，包含字典中的所有键值对。
+
+该对象具有以下特点：
+
+可以使用 for 循环遍历。
+
+每个键值对以 (key, value) 元组形式表示。
+
+字典发生变化时，视图会动态反映变化。
+
+不支持通过下标直接访问元素。
+
+可以使用 list() 转换为列表。
+
+从 Python 3.7 开始，字典的插入顺序成为语言规范的一部分，因此 items() 遍历键值对时会保留字典的插入顺序。"
+q07,p_33283c42aa2735b9,1,"Shows items() key-value tuples, but no loop that unpacks them.",main,zh,实例,https://www.runoob.com/python3/python3-att-dictionary-items.html,"tinydict = {'Name': 'Runoob', 'Age': 7}
+ 
+print(('Name', 'Runoob') in tinydict.items())
+print(('Age', 8) in tinydict.items())
+
+执行结果：
+
+True
+False
+
+判断时需要同时匹配键和值。例如， ('Age', 8) 不存在，因为字典中 'Age' 对应的值是 7 。"
+q07,p_8640403e9a5659a0,1,"Shows items() pairs and their dynamic view, but no loop over the pairs.",main,zh,实例,https://www.runoob.com/python3/python3-att-dictionary-items.html,"tinydict = {'Name': 'Runoob', 'Age': 7}
+ 
+# 获取视图对象
+items_view = tinydict.items()
+print(items_view)
+# 修改字典中的值
+tinydict['Age'] = 8
+# 添加新的键值对
+tinydict['Site'] = 'www.runoob.com'
+print(items_view)
+
+执行结果：
+
+dict_items([('Name', 'Runoob'), ('Age', 7)])
+dict_items([('Name', 'Runoob'), ('Age', 8), ('Site', 'www.runoob.com')])
+
+可以看到，虽然只调用了一次 items() ，但当原字典发生变化时，视图对象显示的内容也随之更新。
+
+需要注意，不能通过视图对象直接增删字典中的键值对。如果需要修改字典，应操作原字典。"
+q07,p_4b44643e4e8a70c3,1,Explains traversing dictionary values but leaves key access unanswered.,main,zh,描述,https://www.runoob.com/python3/python3-att-dictionary-values.html,"Python 字典的 values() 方法用于获取字典中的所有值，返回一个 dict_values 视图对象。
+
+视图对象不是列表，而是一个与原字典保持关联的动态视图。当字典中的值发生变化，或者添加、删除键值对时，视图会反映这些变化。
+
+例如：
+
+dict_values(['Runoob', 7])
+
+values() 返回的视图具有以下特点：
+
+支持遍历： 可以使用 for 循环访问字典中的所有值。
+
+动态更新： 原字典发生变化时，视图会反映最新内容。
+
+允许重复： 不同的键可以对应相同的值。
+
+不支持索引： 不能直接使用 dict.values()[0] 获取第一个值。
+
+保留顺序： Python 3.7 及以上版本按照字典键的插入顺序遍历对应的值。
+
+与 dict.keys() 和 dict.items() 一样， values() 返回的是字典视图对象。
+
+如果需要将视图转换为列表，可以使用 list() 函数。"
+q07,p_cb5702eee072a9af,2,Explains iterable pairs and includes explicit unpacking with items().,main,zh,iter(dictview),https://docs.python.org/zh-cn/3.12/library/stdtypes.html#dictionary-view-objects,"返回字典中的键、值或项（以 (key, value) 为元素的元组表示）的迭代器。
+
+键和值是按插入时的顺序进行迭代的。这样就允许使用 zip() 来创建 (value, key) 对: pairs = zip(d.values(), d.keys()) 。 另一个创建相同列表的方式是 pairs = [(v, k) for (k, v) in d.items()] .
+
+在添加或删除字典中的条目期间对视图进行迭代可能引发 RuntimeError 或者无法完全迭代所有条目。
+
+在 3.7 版本发生变更: 字典顺序会确保为插入顺序。"
+q07,p_1d4227380543d1bd,0,The selected passage does not address iteration over both dictionary keys and values.,main,zh,序列如何以逆序遍历？,https://docs.python.org/zh-cn/3.12/faq/programming.html#how-do-i-iterate-over-a-sequence-in-reverse-order,"使用内置函数 reversed() :
+
+for x in reversed(sequence):
+    ...  # 对 x 执行某些操作 ...
+
+原序列不会变化，而是构建一个逆序的新副本以供遍历。"
+q07,p_bae8944d8c96d630,1,"Shows access to dictionary values only, leaving the keys unanswered.",main,en,Example 2: How values() works when a dictionary is modified?,https://www.programiz.com/python-programming/methods/dictionary/values,"# random sales dictionary
+sales = { 'apple': 2, 'orange': 3, 'grapes': 4 }
+
+values = sales.values()
+
+print('Original items:', values)
+
+# delete an item from dictionary
+del[sales['apple']]
+
+print('Updated items:', values)
+
+Output
+
+Original items: dict_values([2, 4, 3])
+Updated items: dict_values([4, 3])
+
+The view object values doesn't itself return a list of sales item values but it returns a view of all values of the dictionary.
+
+If the list is updated at any time, the changes are reflected on the view object itself, as shown in the above program.
+
+Also Read:
+
+Python Dictionary get()
+
+Python Dictionary items()"
+q07,p_836bc9acc5eaf706,1,"Identifies iterable dictionary views, but does not demonstrate pair unpacking.",main,en,Dictionary view objects,https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects,"The objects returned by dict.keys() , dict.values() and dict.items() are view objects .  They provide a dynamic view on the
+dictionary’s entries, which means that when the dictionary changes, the view
+reflects these changes.
+
+Dictionary views can be iterated over to yield their respective data, and
+support membership tests:"
+q07,p_1f4c912cbcda713d,0,The selected passage does not address iteration over both dictionary keys and values.,main,en,d|other,https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict,"Create a new dictionary with the merged keys and values of d and other , which must both be dictionaries. The values of other take
+priority when d and other share keys.
+
+Added in version 3.9."
+q07,p_58ec1de2542e3af0,0,The selected passage does not address iteration over both dictionary keys and values.,main,en,Dictionary comprehension for mutable objects,https://www.programiz.com/python-programming/methods/dictionary/fromkeys,"We can use dictionary comprehension and prevent updating the dictionary when the mutable object (list, dictionary, etc) is updated. For example,
+
+# vowels keys
+keys = {'a', 'e', 'i', 'o', 'u' }
+value = [1]
+
+# creates dictionary using dictionary comprehension
+vowels = { key : list(value) for key in keys }
+
+print(vowels)
+
+# updates the value list
+value.append(2)
+
+print(vowels)
+
+Output
+
+{'a': [1], 'u': [1], 'o': [1], 'e': [1], 'i': [1]}
+{'a': [1], 'u': [1], 'o': [1], 'e': [1], 'i': [1]}
+
+In the above example, we have used dictionary comprehension to create a dictionary named vowels .
+
+Here, the value is not assigned to the keys of the dictionary. But, for each key in keys , a new list of value is created. The newly created list is assigned each key in the dictionary.
+
+Also Read:
+
+Python Dictionary Comprehension
+
+Python Dictionary keys()"
+q07,p_5a0704a9b2b0463b,0,The selected passage does not address iteration over both dictionary keys and values.,main,en,Example 1: Python Dictionary fromkeys() with Key and Value,https://www.programiz.com/python-programming/methods/dictionary/fromkeys,"# set of vowels
+keys = {'a', 'e', 'i', 'o', 'u' }
+
+# assign string to the value
+value = 'vowel'
+
+# creates a dictionary with keys and values
+vowels = dict.fromkeys(keys, value)
+
+print(vowels)
+
+Output
+
+{'a': 'vowel', 'u': 'vowel', 'e': 'vowel', 'i': 'vowel', 'o': 'vowel'}
+
+In the above example, we have used the fromkeys() method to create the dictionary with the given set of keys and string value .
+
+Here, the fromkeys() method creates a new dictionary named vowels from keys and value . All the keys of the dictionary are assigned with the same value."
+q07,p_bda5733e7f7a9ca2,0,The selected passage does not address iteration over both dictionary keys and values.,main,en,d|=other,https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict,"Update the dictionary d with keys and values from other , which may be
+either a mapping or an iterable of key/value pairs. The
+values of other take priority when d and other share keys.
+
+Added in version 3.9."
+q07,p_89bcfd92efea77e4,0,The selected passage does not address iteration over both dictionary keys and values.,main,en,Example 3: fromkeys() To Create A Dictionary From Mutable Object,https://www.programiz.com/python-programming/methods/dictionary/fromkeys,"# set of vowels
+keys = {'a', 'e', 'i', 'o', 'u' }
+
+# list of number
+value = [1]
+
+vowels = dict.fromkeys(keys, value)
+print(vowels)
+
+# updates the list value
+value.append(2)
+
+print(vowels)
+
+Output
+
+{'a': [1], 'u': [1], 'o': [1], 'e': [1], 'i': [1]}
+{'a': [1, 2], 'u': [1, 2], 'o': [1, 2], 'e': [1, 2], 'i': [1, 2]}
+
+In the above example, we have used a list as the value for the dictionary. The iterables like list, dictionary, etc are the mutable objects, meaning they can be modified.
+
+Here, when we update the list value using append, the keys are assigned with the new updated values. This is because each element is pointing to the same address in the memory.
+
+To solve this problem, we can use dictionary comprehension."
+q07,p_84f32068a84fe3d0,0,The selected passage does not address iteration over both dictionary keys and values.,main,en,Common Sequence Operations,https://docs.python.org/3.12/library/stdtypes.html#common-sequence-operations,"The slice of s from i to j is defined as the sequence of items with index k such that i <= k < j .  If i or j is greater than len(s) , use len(s) .  If i is omitted or None , use 0 .  If j is omitted or None , use len(s) .  If i is greater than or equal to j , the slice is
+empty.
+
+The slice of s from i to j with step k is defined as the sequence of
+items with index x = i + n*k such that 0 <= n < (j-i)/k .  In other words,
+the indices are i , i+k , i+2*k , i+3*k and so on, stopping when j is reached (but never including j ).  When k is positive, i and j are reduced to len(s) if they are greater.
+When k is negative, i and j are reduced to len(s) - 1 if
+they are greater.  If i or j are omitted or None , they become
+“end” values (which end depends on the sign of k ).  Note, k cannot be zero.
+If k is None , it is treated like 1 .
+
+Concatenating immutable sequences always results in a new object.  This
+means that building up a sequence by repeated concatenation will have a
+quadratic runtime cost in the total sequence length.  To get a linear
+runtime cost, you must switch to one of the alternatives below: if concatenating str objects, you can build a list and use str.join() at the end or else write to an io.StringIO instance and retrieve its value when complete if concatenating bytes objects, you can similarly use bytes.join() or io.BytesIO , or you can do in-place
+concatenation with a bytearray object. bytearray objects are mutable and have an efficient overallocation mechanism if concatenating tuple objects, extend a list instead for other types, investigate the relevant class documentation
+
+Some sequence types (such as range ) only support item sequences
+that follow specific patterns, and hence don’t support sequence
+concatenation or repetition."
+q07,p_9cfa27d7cd0eb660,1,"Shows the items() view of pairs, but not a loop with separate key and value variables.",main,en,Example 2: How items() works when a dictionary is modified?,https://www.programiz.com/python-programming/methods/dictionary/items,"# random sales dictionary
+sales = { 'apple': 2, 'orange': 3, 'grapes': 4 }
+
+items = sales.items()
+
+print('Original items:', items)
+
+# delete an item from dictionary
+del[sales['apple']]
+
+print('Updated items:', items)
+
+Output
+
+Original items: dict_items([('apple', 2), ('orange', 3), ('grapes', 4)])
+Updated items: dict_items([('orange', 3), ('grapes', 4)])
+
+The view object items doesn't itself return a list of sales items but it returns a view of sales 's (key, value) pair.
+
+If the list is updated at any time, the changes are reflected on the view object itself, as shown in the above program.
+
+Also Read:
+
+Python Dictionary get()
+
+Python Dictionary keys()"
+q07,p_683601f00840a576,0,The selected passage does not address iteration over both dictionary keys and values.,main,en,Python get() method Vs dict[key] to Access Elements,https://www.programiz.com/python-programming/methods/dictionary/get,"get() method returns a default value if the key is missing.
+
+However, if the key is not found when you use dict[key] , KeyError exception is raised.
+
+person = {}
+
+# Using get() results in None
+print('Salary: ', person.get('salary'))
+
+
+# Using [] results in KeyError
+print(person['salary'])
+
+Output
+
+Salary:  None
+Traceback (most recent call last):
+  File """", line 7, in 
+    print(person['salary'])
+KeyError: 'salary'
+
+Also Read:
+
+Python dictionary and how to work with them"
+q07,p_0245498951cfa6bb,2,"The example unpacks (k, v) in a loop over d.items(), giving access to both parts of each entry.",additional,en,iter(dictview),https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects,"Return an iterator over the keys, values or items (represented as tuples of (key, value) ) in the dictionary.
+
+Keys and values are iterated over in insertion order.
+This allows the creation of (value, key) pairs
+using zip() : pairs = zip(d.values(), d.keys()) .  Another way to
+create the same list is pairs = [(v, k) for (k, v) in d.items()] .
+
+Iterating views while adding or deleting entries in the dictionary may raise
+a RuntimeError or fail to iterate over all entries.
+
+Changed in version 3.7: Dictionary order is guaranteed to be insertion order."
+q07,p_3bfb70322d7b91ba,1,"popitem() provides both parts and supports destructive iteration, but removes each entry and gives no items() loop.",additional,en,popitem(),https://docs.python.org/3.12/library/stdtypes.html#dict.popitem,"Remove and return a (key, value) pair from the dictionary.
+Pairs are returned in LIFO order.
+
+popitem() is useful to destructively iterate over a dictionary, as
+often used in set algorithms.  If the dictionary is empty, calling popitem() raises a KeyError .
+
+Changed in version 3.7: LIFO order is now guaranteed. In prior versions, popitem() would
+return an arbitrary key/value pair."
+q07,p_460a7c868b217bc6,0,Reversing a sequence does not explain how to retrieve dictionary keys and values together.,additional,en,How do I iterate over a sequence in reverse order?,https://docs.python.org/3.12/faq/programming.html#how-do-i-iterate-over-a-sequence-in-reverse-order,"Use the reversed() built-in function:
+
+for x in reversed(sequence):
+    ...  # do something with x ...
+
+This won’t touch your original sequence, but build a new copy with reversed
+order to iterate over."
+q07,p_951787c53b74c644,1,Identifies items() as the source of key-value tuples but omits iteration and unpacking.,additional,en,Python Dictionary items(),https://www.programiz.com/python-programming/methods/dictionary/items,"The items() method returns a view object that displays a list of dictionary's (key, value) tuple pairs."
+q07,p_0315b91a8c7b2532,0,The operation consumes pairs to update a dictionary and gives no guidance on retrieving pairs.,additional,en,Python Dictionary update(),https://www.programiz.com/python-programming/methods/dictionary/update,The update() method updates the dictionary with the elements from another dictionary object or from an iterable of key/value pairs.
+q07,p_1dd38e3c8eb7bfd4,0,Describes accepted inputs for changing dictionary contents and gives no traversal example.,additional,en,update([other]),https://docs.python.org/3.12/library/stdtypes.html#dict.update,"Update the dictionary with the key/value pairs from other , overwriting
+existing keys.  Return None .
+
+update() accepts either another object with a keys() method (in
+which case __getitem__() is called with every key returned from
+the method) or an iterable of key/value pairs (as tuples or other iterables
+of length two). If keyword arguments are specified, the dictionary is then
+updated with those key/value pairs: d.update(red=1, blue=2) ."
+q07,p_232bd74bd23db79f,0,"Explains the inputs and return value of update(), which does not retrieve key-value pairs.",additional,en,Return Value from update(),https://www.programiz.com/python-programming/methods/dictionary/update,"update() method updates the dictionary with elements from a dictionary object or an iterable object of key/value pairs.
+
+It doesn't return any value (returns None )."
+q07,p_58d173cfea5f8b95,1,Names the items() view of pairs but does not show how to loop over it.,additional,en,items(),https://docs.python.org/3.12/library/stdtypes.html#dict.items,"Return a new view of the dictionary’s items ( (key, value) pairs).
+See the documentation of view objects ."
+q15,p_d11c5e5956b3b66c,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,zh,注意事项,https://www.runoob.com/python3/python3-att-dictionary-items.html,"返回的是视图： items() 不会直接返回列表，也不会创建一份独立的键值对列表副本。
+
+支持动态更新： 修改原字典后，视图会反映最新内容。
+
+不支持索引： 不能使用 dict.items()[0] ，需要时可转换为列表。
+
+遍历时避免修改字典大小： 在遍历视图期间新增或删除键值对，可能引发 RuntimeError 或导致遍历结果不完整。
+
+保留插入顺序： Python 3.7 及以上版本保证字典按照键的插入顺序进行遍历。
+
+如果需要遍历字典并删除符合条件的键，可以先创建键值对列表副本："
+q15,p_13ea7c5ebdaa296b,2,Connects shallow copying with references to contained objects and describes deep copying.,main,zh,copy --- 浅层及深层拷贝操作,https://docs.python.org/zh-cn/3.12/library/copy.html#module-copy,"浅层与深层复制的区别仅与复合对象（即包含列表或类的实例等其他对象的对象）相关：
+
+浅层复制 构造一个新的复合对象，然后（在尽可能的范围内）将原始对象中找到的对象的 引用 插入其中。
+
+深层复制 构造一个新的复合对象，然后，递归地将在原始对象里找到的对象的 副本 插入其中。
+
+深层复制操作通常存在两个问题，而浅层复制操作并不存在这些问题：
+
+递归对象 (直接或间接包含对自身引用的复合对象) 可能会导致递归循环。
+
+由于深层复制会复制所有内容，因此可能会过多复制（例如本应该在副本之间共享的数据）。
+
+deepcopy() 函数用以下方式避免了这些问题：
+
+保留在当前复制过程中已复制的对象的 ""备忘录""  ( memo ) 字典；以及
+
+允许用户定义的类重写复制操作或复制的组件集合。
+
+此模块不会复制模块、方法、栈追踪、栈帧、文件、套接字、窗口以及任何相似的类型。 它会通过不加修改地返回原始对象来（浅层或深层地）“复制”函数和类；这与 pickle 模块处理这类问题的方式是兼容的。
+
+制作字典的浅层复制可以使用 dict.copy() 方法，而制作列表的浅层复制可以通过赋值整个列表的切片完成，例如， copied_list = original_list[:] 。
+
+类可以使用与控制序列化（pickling）操作相同的接口来控制复制操作，关于这些方法的描述信息请参考 pickle 模块。实际上， copy 模块使用的正是从 copyreg 模块中注册的 pickle 函数。
+
+为了让一个类能够定义它自己的拷贝实现，它可以定义特殊方法 __copy__() 和 __deepcopy__() 。"
+q15,p_fe640663f704b531,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,zh,"sort(*,key=None,reverse=False)",https://docs.python.org/zh-cn/3.12/library/stdtypes.html#list.sort,"此方法会对列表进行原地排序，只使用 < 来进行各项间比较。异常不会被屏蔽 —— 如果有任何比较操作失败，整个排序操作将失败（而列表可能会处于被部分修改的状态）。
+
+sort() 接受两个仅限以关键字形式传入的参数 ( 仅限关键字参数 ):
+
+key 指定带有一个参数的函数，用于从每个列表元素中提取比较键 (例如 key=str.lower )。 对应于列表中每一项的键会被计算一次，然后在整个排序过程中使用。默认值 None 表示直接对列表项排序而不计算一个单独的键值。
+
+可以使用 functools.cmp_to_key() 将 2.x 风格的 cmp 函数转换为 key 函数。
+
+reverse 为一个布尔值。如果设为 True ，则每个列表元素将按反向顺序比较进行排序。
+
+当排序大尺寸序列时此方法会原地修改该序列以保证空间经济性。为提醒用户此操作是通过间接影响进行的，它并不会返回排序后的序列（请使用 sorted() 显式地请求一个新的已排序列表实例）。
+
+sort() 方法确保是稳定的。如果一个排序确保不会改变比较结果相等的元素的相对顺序就称其为稳定的 --- 这有利于进行多重排序（例如先按部门、再按薪级排序）。
+
+有关排序示例和简要排序教程，请参阅 排序的技术 。
+
+在一个列表被排序期间，尝试改变甚至进行检测也会造成未定义的影响。Python 的 C 实现会在排序期间将列表显示为空，如果发现列表在排序期间被改变将会引发 ValueError 。"
+q15,p_c78e6e691d0b117a,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,zh,描述,https://www.runoob.com/python3/python3-att-list-extend.html,extend() 函数用于在列表末尾一次性追加另一个序列中的多个值（用新列表扩展原来的列表）。
+q15,p_0a84ba6ec93b2dd9,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,zh,返回值,https://www.runoob.com/python3/python3-att-dictionary-values.html,"返回一个 dict_values 视图对象，包含字典中的所有值。
+
+该方法不会修改原字典，也不会直接创建一份独立的值列表。"
+q15,p_237e9b0c77dc3560,1,"Warns that shallow conversion can retain mutable values, but does not show independent nested copying.",main,zh,实例,https://www.runoob.com/python3/python3-att-dictionary-values.html,"tinydict = {
+
+    'Name': 'Runoob',
+
+    'Age': 7,
+
+    'Site': 'www.runoob.com'
+
+}
+
+
+
+values_list = list(tinydict.values())
+
+
+
+print(values_list)
+
+print(values_list[0])
+
+print(values_list[1])
+
+执行结果：
+
+['Runoob', 7, 'www.runoob.com']
+Runoob
+7
+
+需要注意， list() 创建的是一个新的列表。字典后续新增、删除键值对或重新赋值，不会自动改变这个列表中的对应元素。
+
+不过，该转换属于浅拷贝：如果值本身是列表等可变对象，列表副本与字典仍可能引用同一个内部对象。"
+q15,p_4443a80708f4b731,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,zh,返回值,https://www.runoob.com/python3/python3-att-list-append.html,该方法无返回值，但是会修改原来的列表。
+q15,p_6d2f570b23d71f1e,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,zh,总结,https://www.runoob.com/python3/python3-att-dictionary-values.html,"Python 字典的 values() 方法用于获取字典中的所有值，并返回一个动态的 dict_values 视图对象。
+
+它常用于遍历字典值、统计数值总和、判断某个值是否存在，以及将字典值转换为列表等场景。
+
+在实际开发中，如果只需要遍历或读取字典中的值，可以直接使用 values() ；如果需要保留当前值的列表副本，则可以使用 list(d.values()) 。"
+q15,p_561e13a68bd82e9a,1,"Identifies a shallow copy, but offers no independent nested copy.",main,zh,返回值,https://www.runoob.com/python3/python3-att-dictionary-copy.html,返回一个字典的浅复制。
+q15,p_344349677e93d1dd,1,Identifies a shallow copy without explaining how to make nested values independent.,main,zh,描述,https://www.runoob.com/python3/python3-att-dictionary-copy.html,Python 字典 copy() 函数返回一个字典的浅复制。
+q15,p_087449e78db0198e,2,Explains reference retention in shallow copies and recursive copying in deep copies.,main,en,copy — Shallow and deep copy operations,https://docs.python.org/3.12/library/copy.html#module-copy,"The difference between shallow and deep copying is only relevant for compound
+objects (objects that contain other objects, like lists or class instances):
+
+A shallow copy constructs a new compound object and then (to the extent
+possible) inserts references into it to the objects found in the original.
+
+A deep copy constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original.
+
+Two problems often exist with deep copy operations that don’t exist with shallow
+copy operations:
+
+Recursive objects (compound objects that, directly or indirectly, contain a
+reference to themselves) may cause a recursive loop.
+
+Because deep copy copies everything it may copy too much, such as data
+which is intended to be shared between copies.
+
+The deepcopy() function avoids these problems by:
+
+keeping a memo dictionary of objects already copied during the current
+copying pass; and
+
+letting user-defined classes override the copying operation or the set of
+components copied.
+
+This module does not copy types like module, method, stack trace, stack frame,
+file, socket, window, or any similar types.  It does “copy” functions and
+classes (shallow and deeply), by returning the original object unchanged; this
+is compatible with the way these are treated by the pickle module.
+
+Shallow copies of dictionaries can be made using dict.copy() , and
+of lists by assigning a slice of the entire list, for example, copied_list = original_list[:] .
+
+Classes can use the same interfaces to control copying that they use to control
+pickling.  See the description of module pickle for information on these
+methods.  In fact, the copy module uses the registered
+pickle functions from the copyreg module."
+q15,p_663106d31b6d8a8c,1,"Explains the effect of shared mutable references, but does not give an independent nested copy.",main,en,Why did changing list ‘y’ also change list ‘x’?,https://docs.python.org/3.12/faq/programming.html#why-did-changing-list-y-also-change-list-x,"Some operations (for example y.append(10) and y.sort() ) mutate the
+object, whereas superficially similar operations (for example y = y + [10] and sorted(y) ) create a new object.  In general in Python (and in all cases
+in the standard library) a method that mutates an object will return None to help avoid getting the two types of operations confused.  So if you
+mistakenly write y.sort() thinking it will give you a sorted copy of y ,
+you’ll instead end up with None , which will likely cause your program to
+generate an easily diagnosed error.
+
+However, there is one class of operations where the same operation sometimes
+has different behaviors with different types:  the augmented assignment
+operators.  For example, += mutates lists but not tuples or ints ( a_list += [1, 2, 3] is equivalent to a_list.extend([1, 2, 3]) and mutates a_list , whereas some_tuple += (1, 2, 3) and some_int += 1 create
+new objects).
+
+In other words:
+
+If we have a mutable object ( list , dict , set ,
+etc.), we can use some specific operations to mutate it and all the variables
+that refer to it will see the change.
+
+If we have an immutable object ( str , int , tuple ,
+etc.), all the variables that refer to it will always see the same value,
+but operations that transform that value into a new value always return a new
+object.
+
+If you want to know if two variables refer to the same object or not, you can
+use the is operator, or the built-in function id() ."
+q15,p_0e28495448a03c3f,1,Explains shared inner lists but does not demonstrate copying a nested dictionary.,main,en,How do I create a multidimensional list?,https://docs.python.org/3.12/faq/programming.html#how-do-i-create-a-multidimensional-list,"You probably tried to make a multidimensional array like this:
+
+>>> A = [[None] * 2] * 3
+
+This looks correct if you print it:
+
+>>> A
+[[None, None], [None, None], [None, None]]
+
+But when you assign a value, it shows up in multiple places:
+
+>>> A[0][0] = 5
+>>> A
+[[5, None], [5, None], [5, None]]
+
+The reason is that replicating a list with * doesn’t create copies, it only
+creates references to the existing objects.  The *3 creates a list
+containing 3 references to the same list of length two.  Changes to one row will
+show in all rows, which is almost certainly not what you want.
+
+The suggested approach is to create a list of the desired length first and then
+fill in each element with a newly created list:
+
+A = [None] * 3
+for i in range(3):
+    A[i] = [None] * 2
+
+This generates a list containing 3 different lists of length two.  You can also
+use a list comprehension:
+
+w, h = 2, 3
+A = [[None] * w for i in range(h)]
+
+Or, you can use an extension that provides a matrix datatype; NumPy is the best known."
+q15,p_9989593d5343659c,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,en,Example: Reverse a List,https://www.programiz.com/python-programming/methods/list/reverse,"models = ['Claude', 'ChatGPT', 'Gemini']
+print(f'Original List: {models}')
+
+# Reverse list
+models.reverse()
+print('Reversed List:', models)
+
+Output
+
+Original List: ['Claude', 'ChatGPT', 'Gemini']
+Reversed List: ['Gemini', 'ChatGPT', 'Claude']
+
+It's important to remember that reverse() reverses the original list. Therefore, if you need the original list unmodified, copy it first using the copy() method .
+
+Another way to reverse a list is by using slicing."
+q15,p_dca8fdffd941204b,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,en,Example 3: Using copy() to Copy Dictionaries,https://www.programiz.com/python-programming/methods/dictionary/copy,"original = {1:'one', 2:'two'}
+new = original.copy()
+
+
+# removing all elements from the list
+new.clear()
+
+print('new: ', new)
+print('original: ', original)
+
+Output
+
+new:  {}
+original:  {1: 'one', 2: 'two'}
+
+Here, when the new dictionary is cleared, the original dictionary remains unchanged.
+
+Also Read:
+
+Python Dictionary clear()
+
+Python Dictionary update()"
+q15,p_bed0c5189d5331b3,1,"Introduces copying for independence, but does not yet explain deep copying.",main,en,copy— Shallow and deep copy operations,https://docs.python.org/3.12/library/copy.html#module-copy,"Source code: Lib/copy.py
+
+Assignment statements in Python do not copy objects, they create bindings
+between a target and an object. For collections that are mutable or contain
+mutable items, a copy is sometimes needed so one can change one copy without
+changing the other. This module provides generic shallow and deep copy
+operations (explained below).
+
+Interface summary:"
+q15,p_460a7c868b217bc6,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,en,How do I iterate over a sequence in reverse order?,https://docs.python.org/3.12/faq/programming.html#how-do-i-iterate-over-a-sequence-in-reverse-order,"Use the reversed() built-in function:
+
+for x in reversed(sequence):
+    ...  # do something with x ...
+
+This won’t touch your original sequence, but build a new copy with reversed
+order to iterate over."
+q15,p_8578c6cfb66f199c,0,The selected passage does not address independent copying of nested mutable dictionary values.,main,en,setdefault() Parameters,https://www.programiz.com/python-programming/methods/dictionary/setdefault,"setdefault() takes a maximum of two parameters:
+
+key - the key to be searched in the dictionary
+
+default_value (optional) - key with a value default_value is inserted to the dictionary if the key is not in the dictionary. If not provided, the default_value will be None ."
+q15,p_0c5b07b1f31d8f15,1,"Explains why collections containing mutable objects may need copying and names deep copying, without showing how it works.",additional,zh,copy--- 浅层及深层拷贝操作,https://docs.python.org/zh-cn/3.12/library/copy.html#module-copy,"源代码: Lib/copy.py
+
+Python 的赋值语句不复制对象，而是创建目标和对象的绑定关系。对于自身可变，或包含可变项的集合，有时要生成副本用于改变操作，而不必改变原始对象。本模块提供了通用的浅层复制和深层复制操作，（如下所述）。
+
+接口摘要："
+q15,p_fdb0cd5dd57a49d9,0,Only equates a standalone list copy with slicing and gives no guidance on copying a dictionary with nested values.,additional,zh,描述,https://www.runoob.com/python3/python3-att-list-copy.html,copy() 函数用于复制列表，类似于 a[:] 。

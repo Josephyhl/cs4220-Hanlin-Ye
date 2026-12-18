@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese–English Python passage retrieval</title>
+<style>body{font:16px/1.55 system-ui,sans-serif;background:#f4f7f4;color:#183125;margin:24px auto;padding:0 24px;max-width:1050px}select{font:inherit;padding:10px;max-width:100%;margin:8px 0}article{background:white;border:1px solid #ccd9cf;padding:20px;border-radius:8px;margin:16px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 system-ui,sans-serif}small{color:#52685b}h2{font-size:19px}</style>
+<h1>Chinese–English Python passage retrieval</h1>
+<label>Query <select id="query"></select></label><br>
+<label>Retrieval method <select id="method"><option value="baseline">Original Chinese query</option><option value="bilingual" selected>Chinese query + English translation</option></select></label>
+<p id="translation"></p><p id="narrative"></p><main id="results"></main>
+<script>
+const data=__DATA__;
+const q=document.getElementById('query'),method=document.getElementById('method');
+data.queries.forEach(row=>{const option=document.createElement('option');option.value=row.query_id;option.textContent=row.query_id+' '+row.query;q.append(option)});
+function render(){
+ const query=data.queries.find(row=>row.query_id===q.value);
+ document.getElementById('translation').textContent='Saved machine translation: '+data.translations[q.value];
+ document.getElementById('narrative').textContent=query.narrative;
+ const results=document.getElementById('results');results.replaceChildren();
+ data.rankings.filter(r=>r.query_id===q.value&&r.method===method.value).sort((a,b)=>a.rank-b.rank).forEach(r=>{
+  const p=data.passages[r.passage_id],card=document.createElement('article');
+  const h=document.createElement('h2');h.textContent=r.rank+'. ['+p.language+'] '+p.title;card.append(h);
+  const small=document.createElement('small');small.textContent=p.section+' · BM25 '+r.score.toFixed(3);card.append(small);
+  const text=document.createElement('pre');text.textContent=p.text;card.append(text);
+  const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent=p.url;card.append(a);results.append(card);
+ });
+}
+q.onchange=render;method.onchange=render;render();
+</script></html>

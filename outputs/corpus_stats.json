@@ -1,0 +1,21 @@
+{
+  "downloaded_pages": 50,
+  "failed_pages": 0,
+  "pages_with_retained_passages": 50,
+  "passages": 431,
+  "passages_by_language": {
+    "en": 204,
+    "zh": 227
+  },
+  "pages_by_language": {
+    "en": 25,
+    "zh": 25
+  },
+  "passages_by_page_topic": {
+    "lists": 102,
+    "mixed": 124,
+    "copy": 58,
+    "dictionaries": 147
+  },
+  "median_passage_characters": 151
+}

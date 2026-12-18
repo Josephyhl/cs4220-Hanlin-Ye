@@ -1,0 +1,19 @@
+{
+  "judgments_file": "annotations.csv",
+  "judgments_sha256": "52c883091a051871ed99a25855ff535bbefe7affcdc4467dce7ae08e0bf95ebb",
+  "queries": 15,
+  "pooled_pairs": 246,
+  "gain": "2^grade - 1",
+  "discount": "log2(rank + 1)",
+  "IDCG_scope": "union of both top-10 pools",
+  "methods": {
+    "baseline": {
+      "P@10": 0.3733333333333333,
+      "nDCG@10": 0.45562422944815467
+    },
+    "bilingual": {
+      "P@10": 0.4066666666666666,
+      "nDCG@10": 0.5387810012491161
+    }
+  }
+}

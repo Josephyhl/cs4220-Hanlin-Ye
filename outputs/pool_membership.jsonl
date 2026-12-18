@@ -1,0 +1,246 @@
+{"query_id": "q01", "passage_id": "p_0715dd5ca678dd0b", "ranks": {"baseline": 9, "bilingual": 9}}
+{"query_id": "q01", "passage_id": "p_0951be14cb93f559", "ranks": {"baseline": 10, "bilingual": 3}}
+{"query_id": "q01", "passage_id": "p_16e602236e1c6515", "ranks": {"bilingual": 5}}
+{"query_id": "q01", "passage_id": "p_1b51891e296c026d", "ranks": {"baseline": 5, "bilingual": 8}}
+{"query_id": "q01", "passage_id": "p_2c41f5ee965cf4d1", "ranks": {"baseline": 4}}
+{"query_id": "q01", "passage_id": "p_3c405bd92fc1af7f", "ranks": {"baseline": 8, "bilingual": 7}}
+{"query_id": "q01", "passage_id": "p_70ffb9458e3b7bf2", "ranks": {"baseline": 6, "bilingual": 1}}
+{"query_id": "q01", "passage_id": "p_c483f15d6fdba0f7", "ranks": {"baseline": 3, "bilingual": 10}}
+{"query_id": "q01", "passage_id": "p_cc945ae0eb2e4c14", "ranks": {"baseline": 7, "bilingual": 6}}
+{"query_id": "q01", "passage_id": "p_f89d6a74fd4477d0", "ranks": {"baseline": 2, "bilingual": 4}}
+{"query_id": "q01", "passage_id": "p_f8a11558b74242b4", "ranks": {"baseline": 1, "bilingual": 2}}
+{"query_id": "q02", "passage_id": "p_2b46162bb0b87946", "ranks": {"baseline": 7}}
+{"query_id": "q02", "passage_id": "p_2c41f5ee965cf4d1", "ranks": {"baseline": 1, "bilingual": 10}}
+{"query_id": "q02", "passage_id": "p_3f05e12b1103865b", "ranks": {"baseline": 8}}
+{"query_id": "q02", "passage_id": "p_4443a80708f4b731", "ranks": {"baseline": 4}}
+{"query_id": "q02", "passage_id": "p_4b52c1805b695cd8", "ranks": {"bilingual": 2}}
+{"query_id": "q02", "passage_id": "p_4cf4fa98094861d6", "ranks": {"bilingual": 5}}
+{"query_id": "q02", "passage_id": "p_53dc4c8d2d308005", "ranks": {"bilingual": 6}}
+{"query_id": "q02", "passage_id": "p_659a476ae076d453", "ranks": {"bilingual": 1}}
+{"query_id": "q02", "passage_id": "p_7ab307e47fb1c6c5", "ranks": {"baseline": 9}}
+{"query_id": "q02", "passage_id": "p_9989593d5343659c", "ranks": {"bilingual": 3}}
+{"query_id": "q02", "passage_id": "p_9d077d87d68d329a", "ranks": {"baseline": 2, "bilingual": 9}}
+{"query_id": "q02", "passage_id": "p_bd7695891f085ba6", "ranks": {"baseline": 10, "bilingual": 8}}
+{"query_id": "q02", "passage_id": "p_c483f15d6fdba0f7", "ranks": {"baseline": 6}}
+{"query_id": "q02", "passage_id": "p_c66c2f5296b9bf2d", "ranks": {"baseline": 5}}
+{"query_id": "q02", "passage_id": "p_c78e6e691d0b117a", "ranks": {"baseline": 3}}
+{"query_id": "q02", "passage_id": "p_d7cede41033dd1a2", "ranks": {"bilingual": 7}}
+{"query_id": "q02", "passage_id": "p_dca8fdffd941204b", "ranks": {"bilingual": 4}}
+{"query_id": "q03", "passage_id": "p_0e28495448a03c3f", "ranks": {"bilingual": 1}}
+{"query_id": "q03", "passage_id": "p_1b51891e296c026d", "ranks": {"baseline": 5}}
+{"query_id": "q03", "passage_id": "p_2c41f5ee965cf4d1", "ranks": {"baseline": 1}}
+{"query_id": "q03", "passage_id": "p_3840a4684d7477f7", "ranks": {"baseline": 4}}
+{"query_id": "q03", "passage_id": "p_3f05e12b1103865b", "ranks": {"baseline": 2, "bilingual": 6}}
+{"query_id": "q03", "passage_id": "p_4bb483e9950a7370", "ranks": {"bilingual": 4}}
+{"query_id": "q03", "passage_id": "p_51569e5afb04d712", "ranks": {"bilingual": 9}}
+{"query_id": "q03", "passage_id": "p_59237d454b73e6cb", "ranks": {"bilingual": 8}}
+{"query_id": "q03", "passage_id": "p_64fda6b31a0cf89b", "ranks": {"bilingual": 3}}
+{"query_id": "q03", "passage_id": "p_6d0df65866fd6a8d", "ranks": {"baseline": 7}}
+{"query_id": "q03", "passage_id": "p_874406a836d79f31", "ranks": {"bilingual": 2}}
+{"query_id": "q03", "passage_id": "p_9d077d87d68d329a", "ranks": {"baseline": 10}}
+{"query_id": "q03", "passage_id": "p_c255b81f8256f088", "ranks": {"baseline": 9}}
+{"query_id": "q03", "passage_id": "p_c483f15d6fdba0f7", "ranks": {"baseline": 6}}
+{"query_id": "q03", "passage_id": "p_c5fd02f6f52ed040", "ranks": {"bilingual": 10}}
+{"query_id": "q03", "passage_id": "p_d1765181acca087b", "ranks": {"baseline": 8}}
+{"query_id": "q03", "passage_id": "p_e69dbf8792913395", "ranks": {"bilingual": 5}}
+{"query_id": "q03", "passage_id": "p_f062e05df656a755", "ranks": {"baseline": 3, "bilingual": 7}}
+{"query_id": "q04", "passage_id": "p_310245974237a657", "ranks": {"baseline": 9, "bilingual": 6}}
+{"query_id": "q04", "passage_id": "p_3840a4684d7477f7", "ranks": {"baseline": 1, "bilingual": 1}}
+{"query_id": "q04", "passage_id": "p_40af38f42ea9bb67", "ranks": {"baseline": 7, "bilingual": 2}}
+{"query_id": "q04", "passage_id": "p_4bb483e9950a7370", "ranks": {"baseline": 4, "bilingual": 9}}
+{"query_id": "q04", "passage_id": "p_64fda6b31a0cf89b", "ranks": {"baseline": 8, "bilingual": 5}}
+{"query_id": "q04", "passage_id": "p_7ab307e47fb1c6c5", "ranks": {"baseline": 5, "bilingual": 7}}
+{"query_id": "q04", "passage_id": "p_9c7f8679ce575f6f", "ranks": {"baseline": 10, "bilingual": 8}}
+{"query_id": "q04", "passage_id": "p_bece5b6eabe390a3", "ranks": {"baseline": 2, "bilingual": 3}}
+{"query_id": "q04", "passage_id": "p_c255b81f8256f088", "ranks": {"baseline": 3}}
+{"query_id": "q04", "passage_id": "p_e69dbf8792913395", "ranks": {"baseline": 6, "bilingual": 4}}
+{"query_id": "q04", "passage_id": "p_fab972082eaa865d", "ranks": {"bilingual": 10}}
+{"query_id": "q05", "passage_id": "p_03100b7e27c31b3c", "ranks": {"bilingual": 6}}
+{"query_id": "q05", "passage_id": "p_0873ba3c58f4bbef", "ranks": {"baseline": 10}}
+{"query_id": "q05", "passage_id": "p_087788d873cf64eb", "ranks": {"bilingual": 5}}
+{"query_id": "q05", "passage_id": "p_116fb696ad1c24d6", "ranks": {"baseline": 6}}
+{"query_id": "q05", "passage_id": "p_31b4775a5a931146", "ranks": {"baseline": 7}}
+{"query_id": "q05", "passage_id": "p_5cf61e4c1c7b47c2", "ranks": {"baseline": 5}}
+{"query_id": "q05", "passage_id": "p_683601f00840a576", "ranks": {"bilingual": 8}}
+{"query_id": "q05", "passage_id": "p_6fec50646c28bff6", "ranks": {"baseline": 1, "bilingual": 1}}
+{"query_id": "q05", "passage_id": "p_706b3cd5ce4b7041", "ranks": {"bilingual": 9}}
+{"query_id": "q05", "passage_id": "p_93122bdd3a13b1e8", "ranks": {"bilingual": 7}}
+{"query_id": "q05", "passage_id": "p_9991c758aba9e9ee", "ranks": {"baseline": 9}}
+{"query_id": "q05", "passage_id": "p_9cfa27d7cd0eb660", "ranks": {"bilingual": 2}}
+{"query_id": "q05", "passage_id": "p_b02d671985debeb4", "ranks": {"baseline": 2, "bilingual": 4}}
+{"query_id": "q05", "passage_id": "p_bae8944d8c96d630", "ranks": {"bilingual": 3}}
+{"query_id": "q05", "passage_id": "p_c255b81f8256f088", "ranks": {"baseline": 3}}
+{"query_id": "q05", "passage_id": "p_e4ca709628eb7930", "ranks": {"baseline": 8}}
+{"query_id": "q05", "passage_id": "p_eca0dab022cd50fd", "ranks": {"bilingual": 10}}
+{"query_id": "q05", "passage_id": "p_fe640663f704b531", "ranks": {"baseline": 4}}
+{"query_id": "q06", "passage_id": "p_039eeb78414a9138", "ranks": {"baseline": 6}}
+{"query_id": "q06", "passage_id": "p_211c8546980693fa", "ranks": {"bilingual": 10}}
+{"query_id": "q06", "passage_id": "p_2343971fa709e02e", "ranks": {"bilingual": 2}}
+{"query_id": "q06", "passage_id": "p_26b0555135eaa938", "ranks": {"baseline": 10}}
+{"query_id": "q06", "passage_id": "p_3f882fccc442027b", "ranks": {"baseline": 5, "bilingual": 5}}
+{"query_id": "q06", "passage_id": "p_683601f00840a576", "ranks": {"bilingual": 3}}
+{"query_id": "q06", "passage_id": "p_6a75887109491840", "ranks": {"bilingual": 4}}
+{"query_id": "q06", "passage_id": "p_809a5b06c0f17177", "ranks": {"baseline": 3}}
+{"query_id": "q06", "passage_id": "p_8da40bbb44c060f7", "ranks": {"baseline": 2}}
+{"query_id": "q06", "passage_id": "p_9759f56920109c14", "ranks": {"baseline": 4}}
+{"query_id": "q06", "passage_id": "p_9d316fa2f7c9f1d6", "ranks": {"bilingual": 6}}
+{"query_id": "q06", "passage_id": "p_a3eea9e3774cab4b", "ranks": {"baseline": 8}}
+{"query_id": "q06", "passage_id": "p_b85385b58b4cd747", "ranks": {"baseline": 1, "bilingual": 7}}
+{"query_id": "q06", "passage_id": "p_b9464b5f2b001214", "ranks": {"baseline": 7}}
+{"query_id": "q06", "passage_id": "p_c017e945b739d6b8", "ranks": {"bilingual": 8}}
+{"query_id": "q06", "passage_id": "p_d11c5e5956b3b66c", "ranks": {"baseline": 9}}
+{"query_id": "q06", "passage_id": "p_d3073a722eaac213", "ranks": {"bilingual": 9}}
+{"query_id": "q06", "passage_id": "p_f26a446d9c59368b", "ranks": {"bilingual": 1}}
+{"query_id": "q07", "passage_id": "p_00f4b527bf006acf", "ranks": {"baseline": 5}}
+{"query_id": "q07", "passage_id": "p_116fb696ad1c24d6", "ranks": {"baseline": 3}}
+{"query_id": "q07", "passage_id": "p_1d4227380543d1bd", "ranks": {"baseline": 10}}
+{"query_id": "q07", "passage_id": "p_1f4c912cbcda713d", "ranks": {"bilingual": 3}}
+{"query_id": "q07", "passage_id": "p_33283c42aa2735b9", "ranks": {"baseline": 6}}
+{"query_id": "q07", "passage_id": "p_4b44643e4e8a70c3", "ranks": {"baseline": 8}}
+{"query_id": "q07", "passage_id": "p_58ec1de2542e3af0", "ranks": {"bilingual": 4}}
+{"query_id": "q07", "passage_id": "p_5a0704a9b2b0463b", "ranks": {"bilingual": 5}}
+{"query_id": "q07", "passage_id": "p_683601f00840a576", "ranks": {"bilingual": 10}}
+{"query_id": "q07", "passage_id": "p_6d2f570b23d71f1e", "ranks": {"baseline": 4}}
+{"query_id": "q07", "passage_id": "p_836bc9acc5eaf706", "ranks": {"bilingual": 2}}
+{"query_id": "q07", "passage_id": "p_84f32068a84fe3d0", "ranks": {"bilingual": 8}}
+{"query_id": "q07", "passage_id": "p_8640403e9a5659a0", "ranks": {"baseline": 7}}
+{"query_id": "q07", "passage_id": "p_89bcfd92efea77e4", "ranks": {"bilingual": 7}}
+{"query_id": "q07", "passage_id": "p_9cfa27d7cd0eb660", "ranks": {"bilingual": 9}}
+{"query_id": "q07", "passage_id": "p_bae8944d8c96d630", "ranks": {"bilingual": 1}}
+{"query_id": "q07", "passage_id": "p_bda5733e7f7a9ca2", "ranks": {"bilingual": 6}}
+{"query_id": "q07", "passage_id": "p_cb3e465ff091a648", "ranks": {"baseline": 1}}
+{"query_id": "q07", "passage_id": "p_cb5702eee072a9af", "ranks": {"baseline": 9}}
+{"query_id": "q07", "passage_id": "p_d11c5e5956b3b66c", "ranks": {"baseline": 2}}
+{"query_id": "q08", "passage_id": "p_0c80e31b452e5889", "ranks": {"bilingual": 10}}
+{"query_id": "q08", "passage_id": "p_13ea7c5ebdaa296b", "ranks": {"baseline": 9}}
+{"query_id": "q08", "passage_id": "p_26b0555135eaa938", "ranks": {"baseline": 2, "bilingual": 2}}
+{"query_id": "q08", "passage_id": "p_31b4775a5a931146", "ranks": {"baseline": 8}}
+{"query_id": "q08", "passage_id": "p_4d6b541a135e5ee8", "ranks": {"baseline": 10}}
+{"query_id": "q08", "passage_id": "p_539fc5cfa09c04a7", "ranks": {"baseline": 7}}
+{"query_id": "q08", "passage_id": "p_5cf61e4c1c7b47c2", "ranks": {"baseline": 1, "bilingual": 1}}
+{"query_id": "q08", "passage_id": "p_6d2f570b23d71f1e", "ranks": {"baseline": 3}}
+{"query_id": "q08", "passage_id": "p_7a64dfda67595d53", "ranks": {"baseline": 4, "bilingual": 5}}
+{"query_id": "q08", "passage_id": "p_7fe2d6cd28f0e00e", "ranks": {"bilingual": 7}}
+{"query_id": "q08", "passage_id": "p_8578c6cfb66f199c", "ranks": {"bilingual": 9}}
+{"query_id": "q08", "passage_id": "p_9eb671f80c501ab4", "ranks": {"baseline": 5}}
+{"query_id": "q08", "passage_id": "p_a3eea9e3774cab4b", "ranks": {"baseline": 6}}
+{"query_id": "q08", "passage_id": "p_b99881fb19f9ee17", "ranks": {"bilingual": 6}}
+{"query_id": "q08", "passage_id": "p_c01acaeccc7b3ab9", "ranks": {"bilingual": 8}}
+{"query_id": "q08", "passage_id": "p_f26a446d9c59368b", "ranks": {"bilingual": 4}}
+{"query_id": "q08", "passage_id": "p_f35eb11459df7f13", "ranks": {"bilingual": 3}}
+{"query_id": "q09", "passage_id": "p_087449e78db0198e", "ranks": {"bilingual": 6}}
+{"query_id": "q09", "passage_id": "p_1361d1a37341abe1", "ranks": {"bilingual": 7}}
+{"query_id": "q09", "passage_id": "p_13ea7c5ebdaa296b", "ranks": {"baseline": 9}}
+{"query_id": "q09", "passage_id": "p_232d6ec1d46e9bce", "ranks": {"baseline": 4, "bilingual": 2}}
+{"query_id": "q09", "passage_id": "p_26b0555135eaa938", "ranks": {"baseline": 6}}
+{"query_id": "q09", "passage_id": "p_2c41f5ee965cf4d1", "ranks": {"baseline": 8}}
+{"query_id": "q09", "passage_id": "p_4cf4fa98094861d6", "ranks": {"bilingual": 8}}
+{"query_id": "q09", "passage_id": "p_53dc4c8d2d308005", "ranks": {"bilingual": 10}}
+{"query_id": "q09", "passage_id": "p_8da40bbb44c060f7", "ranks": {"baseline": 3}}
+{"query_id": "q09", "passage_id": "p_9d077d87d68d329a", "ranks": {"baseline": 1, "bilingual": 5}}
+{"query_id": "q09", "passage_id": "p_a26d7eab2ec3afd9", "ranks": {"baseline": 2, "bilingual": 9}}
+{"query_id": "q09", "passage_id": "p_b10df806f052d77e", "ranks": {"baseline": 5, "bilingual": 1}}
+{"query_id": "q09", "passage_id": "p_c66c2f5296b9bf2d", "ranks": {"baseline": 7}}
+{"query_id": "q09", "passage_id": "p_d7cede41033dd1a2", "ranks": {"bilingual": 3}}
+{"query_id": "q09", "passage_id": "p_dca8fdffd941204b", "ranks": {"bilingual": 4}}
+{"query_id": "q09", "passage_id": "p_fbb3d4d1681fbfde", "ranks": {"baseline": 10}}
+{"query_id": "q10", "passage_id": "p_0c8f6f262cc33173", "ranks": {"baseline": 3, "bilingual": 1}}
+{"query_id": "q10", "passage_id": "p_1274f2e9b6561983", "ranks": {"bilingual": 10}}
+{"query_id": "q10", "passage_id": "p_284f4660c7253c77", "ranks": {"bilingual": 5}}
+{"query_id": "q10", "passage_id": "p_2c41f5ee965cf4d1", "ranks": {"baseline": 7}}
+{"query_id": "q10", "passage_id": "p_446362129debd2c1", "ranks": {"baseline": 10}}
+{"query_id": "q10", "passage_id": "p_629ffbfe8a683bfb", "ranks": {"baseline": 4, "bilingual": 2}}
+{"query_id": "q10", "passage_id": "p_683601f00840a576", "ranks": {"bilingual": 6}}
+{"query_id": "q10", "passage_id": "p_6b0f232156327804", "ranks": {"bilingual": 7}}
+{"query_id": "q10", "passage_id": "p_7a64dfda67595d53", "ranks": {"bilingual": 9}}
+{"query_id": "q10", "passage_id": "p_836bc9acc5eaf706", "ranks": {"bilingual": 8}}
+{"query_id": "q10", "passage_id": "p_8da40bbb44c060f7", "ranks": {"baseline": 6}}
+{"query_id": "q10", "passage_id": "p_9d077d87d68d329a", "ranks": {"baseline": 8}}
+{"query_id": "q10", "passage_id": "p_a3eea9e3774cab4b", "ranks": {"baseline": 2, "bilingual": 4}}
+{"query_id": "q10", "passage_id": "p_b85385b58b4cd747", "ranks": {"baseline": 5}}
+{"query_id": "q10", "passage_id": "p_d1765181acca087b", "ranks": {"baseline": 9}}
+{"query_id": "q10", "passage_id": "p_edf55131bf07627f", "ranks": {"baseline": 1, "bilingual": 3}}
+{"query_id": "q11", "passage_id": "p_087788d873cf64eb", "ranks": {"bilingual": 4}}
+{"query_id": "q11", "passage_id": "p_1c828f8066638816", "ranks": {"bilingual": 2}}
+{"query_id": "q11", "passage_id": "p_1cbcd51c5a9895d8", "ranks": {"baseline": 4}}
+{"query_id": "q11", "passage_id": "p_237e9b0c77dc3560", "ranks": {"baseline": 8}}
+{"query_id": "q11", "passage_id": "p_25c4c4bea965a702", "ranks": {"baseline": 3}}
+{"query_id": "q11", "passage_id": "p_26b0555135eaa938", "ranks": {"baseline": 6}}
+{"query_id": "q11", "passage_id": "p_53dc4c8d2d308005", "ranks": {"bilingual": 6}}
+{"query_id": "q11", "passage_id": "p_54be581392758a70", "ranks": {"baseline": 9}}
+{"query_id": "q11", "passage_id": "p_62c176df7aece209", "ranks": {"baseline": 1, "bilingual": 3}}
+{"query_id": "q11", "passage_id": "p_663106d31b6d8a8c", "ranks": {"bilingual": 5}}
+{"query_id": "q11", "passage_id": "p_6912733c2722f1a9", "ranks": {"bilingual": 10}}
+{"query_id": "q11", "passage_id": "p_6d2f570b23d71f1e", "ranks": {"baseline": 7}}
+{"query_id": "q11", "passage_id": "p_874406a836d79f31", "ranks": {"bilingual": 7}}
+{"query_id": "q11", "passage_id": "p_89cb0f68e22261eb", "ranks": {"bilingual": 8}}
+{"query_id": "q11", "passage_id": "p_8da40bbb44c060f7", "ranks": {"baseline": 5}}
+{"query_id": "q11", "passage_id": "p_a26d7eab2ec3afd9", "ranks": {"baseline": 2}}
+{"query_id": "q11", "passage_id": "p_a695c9df3293dd50", "ranks": {"bilingual": 9}}
+{"query_id": "q11", "passage_id": "p_c66d9ca25820a601", "ranks": {"baseline": 10}}
+{"query_id": "q11", "passage_id": "p_f28f540ef874b99a", "ranks": {"bilingual": 1}}
+{"query_id": "q12", "passage_id": "p_0e28495448a03c3f", "ranks": {"bilingual": 8}}
+{"query_id": "q12", "passage_id": "p_19d7a5f50e536af3", "ranks": {"bilingual": 5}}
+{"query_id": "q12", "passage_id": "p_1bfef91fdf87f86d", "ranks": {"bilingual": 7}}
+{"query_id": "q12", "passage_id": "p_2c41f5ee965cf4d1", "ranks": {"baseline": 5}}
+{"query_id": "q12", "passage_id": "p_3a7569b070ea96da", "ranks": {"baseline": 4, "bilingual": 1}}
+{"query_id": "q12", "passage_id": "p_3f05e12b1103865b", "ranks": {"baseline": 1}}
+{"query_id": "q12", "passage_id": "p_51984ba7b60903a1", "ranks": {"baseline": 9, "bilingual": 6}}
+{"query_id": "q12", "passage_id": "p_548fefc064e60906", "ranks": {"baseline": 10, "bilingual": 4}}
+{"query_id": "q12", "passage_id": "p_562db80e0708b9ec", "ranks": {"baseline": 8, "bilingual": 9}}
+{"query_id": "q12", "passage_id": "p_663106d31b6d8a8c", "ranks": {"bilingual": 10}}
+{"query_id": "q12", "passage_id": "p_788abc775f8e95e1", "ranks": {"baseline": 2}}
+{"query_id": "q12", "passage_id": "p_855c2d53fd767dbf", "ranks": {"baseline": 3}}
+{"query_id": "q12", "passage_id": "p_a695c9df3293dd50", "ranks": {"bilingual": 2}}
+{"query_id": "q12", "passage_id": "p_adc41bc15d97ef97", "ranks": {"baseline": 7}}
+{"query_id": "q12", "passage_id": "p_fb8d0b0e3ec15cac", "ranks": {"baseline": 6, "bilingual": 3}}
+{"query_id": "q13", "passage_id": "p_00f4b527bf006acf", "ranks": {"baseline": 9}}
+{"query_id": "q13", "passage_id": "p_168c38cfa948da2c", "ranks": {"baseline": 10}}
+{"query_id": "q13", "passage_id": "p_4443a80708f4b731", "ranks": {"baseline": 4}}
+{"query_id": "q13", "passage_id": "p_446362129debd2c1", "ranks": {"bilingual": 5}}
+{"query_id": "q13", "passage_id": "p_4cf4fa98094861d6", "ranks": {"bilingual": 1}}
+{"query_id": "q13", "passage_id": "p_683601f00840a576", "ranks": {"bilingual": 3}}
+{"query_id": "q13", "passage_id": "p_6fec50646c28bff6", "ranks": {"baseline": 1, "bilingual": 7}}
+{"query_id": "q13", "passage_id": "p_8026fc36a9470fbc", "ranks": {"bilingual": 2}}
+{"query_id": "q13", "passage_id": "p_8cdd1af3d90649c0", "ranks": {"baseline": 7, "bilingual": 6}}
+{"query_id": "q13", "passage_id": "p_a22bd88a2e91113a", "ranks": {"baseline": 6}}
+{"query_id": "q13", "passage_id": "p_b02d671985debeb4", "ranks": {"baseline": 2, "bilingual": 9}}
+{"query_id": "q13", "passage_id": "p_c255b81f8256f088", "ranks": {"baseline": 8}}
+{"query_id": "q13", "passage_id": "p_c5fd02f6f52ed040", "ranks": {"bilingual": 10}}
+{"query_id": "q13", "passage_id": "p_c78e6e691d0b117a", "ranks": {"baseline": 3}}
+{"query_id": "q13", "passage_id": "p_dca8fdffd941204b", "ranks": {"bilingual": 4}}
+{"query_id": "q13", "passage_id": "p_f8a11558b74242b4", "ranks": {"baseline": 5, "bilingual": 8}}
+{"query_id": "q14", "passage_id": "p_116fb696ad1c24d6", "ranks": {"baseline": 3}}
+{"query_id": "q14", "passage_id": "p_1adedd3d186452b1", "ranks": {"baseline": 7, "bilingual": 6}}
+{"query_id": "q14", "passage_id": "p_1e125c7d2660f91c", "ranks": {"bilingual": 5}}
+{"query_id": "q14", "passage_id": "p_22748e9bc51fd589", "ranks": {"bilingual": 3}}
+{"query_id": "q14", "passage_id": "p_26b0555135eaa938", "ranks": {"baseline": 2, "bilingual": 10}}
+{"query_id": "q14", "passage_id": "p_31b4775a5a931146", "ranks": {"baseline": 10}}
+{"query_id": "q14", "passage_id": "p_4b44643e4e8a70c3", "ranks": {"bilingual": 4}}
+{"query_id": "q14", "passage_id": "p_54be581392758a70", "ranks": {"baseline": 9}}
+{"query_id": "q14", "passage_id": "p_5a0704a9b2b0463b", "ranks": {"bilingual": 1}}
+{"query_id": "q14", "passage_id": "p_65bb729e1461662c", "ranks": {"baseline": 5}}
+{"query_id": "q14", "passage_id": "p_8da40bbb44c060f7", "ranks": {"baseline": 4}}
+{"query_id": "q14", "passage_id": "p_c78e6e691d0b117a", "ranks": {"baseline": 8}}
+{"query_id": "q14", "passage_id": "p_d1765181acca087b", "ranks": {"baseline": 1, "bilingual": 9}}
+{"query_id": "q14", "passage_id": "p_e4ca709628eb7930", "ranks": {"bilingual": 8}}
+{"query_id": "q14", "passage_id": "p_f89d6a74fd4477d0", "ranks": {"bilingual": 2}}
+{"query_id": "q14", "passage_id": "p_fef8f093bd97f233", "ranks": {"baseline": 6, "bilingual": 7}}
+{"query_id": "q15", "passage_id": "p_087449e78db0198e", "ranks": {"bilingual": 1}}
+{"query_id": "q15", "passage_id": "p_0a84ba6ec93b2dd9", "ranks": {"baseline": 5}}
+{"query_id": "q15", "passage_id": "p_0e28495448a03c3f", "ranks": {"bilingual": 3}}
+{"query_id": "q15", "passage_id": "p_13ea7c5ebdaa296b", "ranks": {"baseline": 2, "bilingual": 7}}
+{"query_id": "q15", "passage_id": "p_237e9b0c77dc3560", "ranks": {"baseline": 6}}
+{"query_id": "q15", "passage_id": "p_344349677e93d1dd", "ranks": {"baseline": 10}}
+{"query_id": "q15", "passage_id": "p_4443a80708f4b731", "ranks": {"baseline": 7}}
+{"query_id": "q15", "passage_id": "p_460a7c868b217bc6", "ranks": {"bilingual": 8}}
+{"query_id": "q15", "passage_id": "p_561e13a68bd82e9a", "ranks": {"baseline": 9}}
+{"query_id": "q15", "passage_id": "p_663106d31b6d8a8c", "ranks": {"bilingual": 2}}
+{"query_id": "q15", "passage_id": "p_6d2f570b23d71f1e", "ranks": {"baseline": 8}}
+{"query_id": "q15", "passage_id": "p_8578c6cfb66f199c", "ranks": {"bilingual": 9}}
+{"query_id": "q15", "passage_id": "p_9989593d5343659c", "ranks": {"bilingual": 4}}
+{"query_id": "q15", "passage_id": "p_bed0c5189d5331b3", "ranks": {"bilingual": 6}}
+{"query_id": "q15", "passage_id": "p_c78e6e691d0b117a", "ranks": {"baseline": 4}}
+{"query_id": "q15", "passage_id": "p_d11c5e5956b3b66c", "ranks": {"baseline": 1, "bilingual": 10}}
+{"query_id": "q15", "passage_id": "p_dca8fdffd941204b", "ranks": {"bilingual": 5}}
+{"query_id": "q15", "passage_id": "p_fe640663f704b531", "ranks": {"baseline": 3}}

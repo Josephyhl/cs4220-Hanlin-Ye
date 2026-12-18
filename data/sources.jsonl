@@ -1,0 +1,50 @@
+{"url": "https://docs.python.org/3.12/tutorial/introduction.html", "language": "en", "provider": "python", "topic": "lists", "sections": ["lists"], "source_id": "s001"}
+{"url": "https://docs.python.org/3.12/tutorial/datastructures.html", "language": "en", "provider": "python", "topic": "mixed", "sections": ["more-on-lists", "the-del-statement", "dictionaries", "looping-techniques"], "source_id": "s002"}
+{"url": "https://docs.python.org/3.12/faq/programming.html", "language": "en", "provider": "python", "topic": "copy", "sections": ["why-did-changing-list-y-also-change-list-x", "how-do-i-create-a-multidimensional-list", "how-do-i-copy-an-object-in-python", "how-do-you-remove-duplicates-from-a-list", "how-do-you-remove-multiple-items-from-a-list", "what-s-a-negative-index", "how-do-i-iterate-over-a-sequence-in-reverse-order"], "source_id": "s003"}
+{"url": "https://docs.python.org/3.12/library/stdtypes.html", "language": "en", "provider": "python", "topic": "mixed", "sections": ["common-sequence-operations", "mutable-sequence-types", "lists", "mapping-types-dict"], "source_id": "s004"}
+{"url": "https://docs.python.org/3.12/library/copy.html", "language": "en", "provider": "python", "topic": "copy", "sections": [], "source_id": "s005"}
+{"url": "https://docs.python.org/zh-cn/3.12/tutorial/introduction.html", "language": "zh", "provider": "python", "topic": "lists", "sections": ["lists"], "source_id": "s006"}
+{"url": "https://docs.python.org/zh-cn/3.12/tutorial/datastructures.html", "language": "zh", "provider": "python", "topic": "mixed", "sections": ["more-on-lists", "the-del-statement", "dictionaries", "looping-techniques"], "source_id": "s007"}
+{"url": "https://docs.python.org/zh-cn/3.12/faq/programming.html", "language": "zh", "provider": "python", "topic": "copy", "sections": ["why-did-changing-list-y-also-change-list-x", "how-do-i-create-a-multidimensional-list", "how-do-i-copy-an-object-in-python", "how-do-you-remove-duplicates-from-a-list", "how-do-you-remove-multiple-items-from-a-list", "what-s-a-negative-index", "how-do-i-iterate-over-a-sequence-in-reverse-order"], "source_id": "s008"}
+{"url": "https://docs.python.org/zh-cn/3.12/library/stdtypes.html", "language": "zh", "provider": "python", "topic": "mixed", "sections": ["common-sequence-operations", "mutable-sequence-types", "lists", "mapping-types-dict"], "source_id": "s009"}
+{"url": "https://docs.python.org/zh-cn/3.12/library/copy.html", "language": "zh", "provider": "python", "topic": "copy", "sections": [], "source_id": "s010"}
+{"url": "https://www.programiz.com/python-programming/methods/list/append", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s011"}
+{"url": "https://www.runoob.com/python3/python3-att-list-append.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s012"}
+{"url": "https://www.programiz.com/python-programming/methods/list/extend", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s013"}
+{"url": "https://www.runoob.com/python3/python3-att-list-extend.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s014"}
+{"url": "https://www.programiz.com/python-programming/methods/list/insert", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s015"}
+{"url": "https://www.runoob.com/python3/python3-att-list-insert.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s016"}
+{"url": "https://www.programiz.com/python-programming/methods/list/remove", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s017"}
+{"url": "https://www.runoob.com/python3/python3-att-list-remove.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s018"}
+{"url": "https://www.programiz.com/python-programming/methods/list/pop", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s019"}
+{"url": "https://www.runoob.com/python3/python3-att-list-pop.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s020"}
+{"url": "https://www.programiz.com/python-programming/methods/list/clear", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s021"}
+{"url": "https://www.runoob.com/python3/python3-att-list-clear.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s022"}
+{"url": "https://www.programiz.com/python-programming/methods/list/index", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s023"}
+{"url": "https://www.runoob.com/python3/python3-att-list-index.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s024"}
+{"url": "https://www.programiz.com/python-programming/methods/list/sort", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s025"}
+{"url": "https://www.runoob.com/python3/python3-att-list-sort.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s026"}
+{"url": "https://www.programiz.com/python-programming/methods/list/reverse", "language": "en", "provider": "programiz", "topic": "lists", "source_id": "s027"}
+{"url": "https://www.runoob.com/python3/python3-att-list-reverse.html", "language": "zh", "provider": "runoob", "topic": "lists", "source_id": "s028"}
+{"url": "https://www.programiz.com/python-programming/methods/list/copy", "language": "en", "provider": "programiz", "topic": "copy", "source_id": "s029"}
+{"url": "https://www.runoob.com/python3/python3-att-list-copy.html", "language": "zh", "provider": "runoob", "topic": "copy", "source_id": "s030"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/get", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s031"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-get.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s032"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/setdefault", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s033"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-setdefault.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s034"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/items", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s035"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-items.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s036"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/keys", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s037"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-keys.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s038"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/values", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s039"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-values.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s040"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/copy", "language": "en", "provider": "programiz", "topic": "copy", "source_id": "s041"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-copy.html", "language": "zh", "provider": "runoob", "topic": "copy", "source_id": "s042"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/update", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s043"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-update.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s044"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/pop", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s045"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-pop.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s046"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/clear", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s047"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-clear.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s048"}
+{"url": "https://www.programiz.com/python-programming/methods/dictionary/fromkeys", "language": "en", "provider": "programiz", "topic": "dictionaries", "source_id": "s049"}
+{"url": "https://www.runoob.com/python3/python3-att-dictionary-fromkeys.html", "language": "zh", "provider": "runoob", "topic": "dictionaries", "source_id": "s050"}

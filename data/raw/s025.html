@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+<script>(function (d, w) {
+  var h = d.documentElement, c = 'pgz-banner-pending', k = 'pgzBannerAbsentUntil';
+  var t, done = false;
+  if (w.innerWidth < 992) return;
+  try { if ((+localStorage.getItem(k) || 0) > Date.now()) return; } catch (e) {}
+  w.__pgzBanner = true;
+  h.classList.add(c);
+  var isBanner = function (e) {
+    var s = e.target;
+    return s && s.tagName === 'SCRIPT' && /\/banner\.js(\?|$)/.test(s.src);
+  };
+  var settle = function (absent) {
+    done = true;
+    clearTimeout(t);
+    h.classList.remove(c);
+    if (w.innerWidth < 992) return;
+    try { absent ? localStorage.setItem(k, Date.now() + 864e5) : localStorage.removeItem(k); } catch (e) {}
+  };
+  d.addEventListener('readystatechange', function () {
+    if (d.readyState === 'interactive' && !done) t = setTimeout(function () { settle(true); }, 5000);
+  });
+  d.addEventListener('error', function (e) { if (isBanner(e)) settle(true); }, true);
+  d.addEventListener('load', function (e) {
+    if (!isBanner(e)) return;
+    var check = function () { settle(!d.getElementById('pgz-banner')); };
+    d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', check) : check();
+  }, true);
+})(document, window);</script>
+<link rel="preload" href="/themes/custom/programiz/dist/fonts/euclidcirculara-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/programiz/dist/fonts/euclidcirculara-medium.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<meta name="description" content="The sort() method can be used to sort a list in either ascending or descending order. It also allows us to sort a list based on a function (such as len() to sort a list based on length of its items). The sort() method can be used to sort a list in either ascending or descending order. It also allows us to sort a list based on a function. Here&#039;s a quick example:" />
+<link rel="canonical" href="https://www.programiz.com/python-programming/methods/list/sort" />
+<meta property="og:site_name" content="Programiz" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.programiz.com/python-programming/methods/list/sort" />
+<meta property="og:title" content="Python List sort() | Programiz" />
+<meta property="og:description" content="In this tutorial, we will learn about the Python sort() method with the help of examples." />
+<meta property="og:image" content="https://www.programiz.com/sites/default/files/pc_logo.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:description" content="In this tutorial, we will learn about the Python sort() method with the help of examples." />
+<meta name="twitter:title" content="Python List sort()" />
+<meta name="twitter:image" content="https://www.programiz.com/sites/default/files/pc_logo.svg" />
+<link rel="preconnect" href="https://securepubads.g.doubleclick.net">
+<link rel="dns-prefetch" href="https://securepubads.g.doubleclick.net">
+<link rel="preconnect" href="https://fms.360yield.com">
+<link rel="dns-prefetch" href="https://fms.360yield.com">
+<link rel="preconnect" href="https://cdn.confiant-integrations.net">
+<link rel="dns-prefetch" href="https://cdn.confiant-integrations.net">
+<link rel="preconnect" href="https://c.amazon-adsystem.com">
+<link rel="dns-prefetch" href="https://c.amazon-adsystem.com"><script>
+  var url = window.location.href;
+  window.googletag = window.googletag || {cmd: []};
+  window.googletag.cmd.push(function() {
+      switch (true) {
+          case url.includes("/python-programming/numpy"):
+              window.googletag.pubads().setTargeting('prog_lang', 'numpy');
+              break;
+          case url.includes("/sql"):
+              window.googletag.pubads().setTargeting('prog_lang', 'sql');
+              break;
+          case url.includes("/c-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'c_programming');
+              break;
+          case url.includes("/cpp-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'c_plus_plus');
+              break;
+          case url.includes("/csharp-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'c_sharp_lang');
+              break;
+          case url.includes("/dsa"):
+              window.googletag.pubads().setTargeting('prog_lang', 'dsa');
+              break;
+          case url.includes("/java-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'java');
+              break;
+          case url.includes("/javascript"):
+              window.googletag.pubads().setTargeting('prog_lang', 'javascript');
+              break;
+          case url.includes("/kotlin-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'kotlin');
+              break;
+          case url.includes("/python-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'python');
+              break;
+          case url.includes("/swift-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'swift');
+              break;
+          case url.includes("/typescript"):
+              window.googletag.pubads().setTargeting('prog_lang', 'typescript');
+              break;
+      }
+      
+      window.googletag.pubads().enableAsyncRendering();
+      window.googletag.pubads().disableInitialLoad();
+  });
+  
+  const injectPgScript = (src, isAsync, onLoadCallback, target) => {
+    if (!src) return;
+    const script = document.createElement("script");
+    script.src = src;
+    if (isAsync) script.async = isAsync;
+    if (onLoadCallback) script.onload = onLoadCallback;
+
+    (target || document.head).appendChild(script);
+  };
+
+  const initiatePgAds = () => {
+    !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+      if (success && (tcData.eventStatus === "useractioncomplete" || tcData.eventStatus === "tcloaded" || tcData.gdprApplies === false)) {
+        if (!window._initAds) {
+          window._initAds = true;
+
+          injectPgScript("//fms.360yield.com/ow/bundles/live/pubgalaxy/publishers/Programizcomnew.min.js", true);
+          injectPgScript("//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", true);
+          injectPgScript("//btloader.com/tag?o=5184339635601408&upapi=true", true);
+          injectPgScript("//srvb1.com/o.js?uid=3de5c6e969bcbef63f8b7a59", true, null, document.body);
+        }
+      }
+    });
+  };
+
+  injectPgScript("https://securepubads.g.doubleclick.net/tag/js/gpt.js?network-code=8095840", true, () => {
+    window.googlefc = window.googlefc || {
+      callbackQueue: []
+    };
+    window.googlefc.callbackQueue.push({
+      "CONSENT_API_READY": () => initiatePgAds()
+    });
+  });
+</script><style>.pub-ad{z-index:0;clear:both;position:relative;text-align:center}.pub-ad::before{content:'ADVERTISEMENTS';display:block;position:absolute;top:-20px;left:0;right:0;height:20px;font-size:9px;line-height:20px;letter-spacing:1px;color:#bcbfc5}</style><style>.adSpinner {display: none;}</style><script>
+  (function (d) {
+    if (!window.__pgzBanner) return;
+    var s = d.createElement('script');
+    s.src = 'https://storage.googleapis.com/programiz-pro-banner/banner.js';
+    s.defer = true;
+    s.setAttribute('data-utm_source', 'programiz_com');
+    d.head.appendChild(s);
+  })(document);
+</script><meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "TechArticle",
+            "@id": "https://www.programiz.com/python-programming/methods/list/sort",
+            "headline": "Python List sort()",
+            "description": "In this tutorial, we will learn about the Python sort() method with the help of examples.",
+            "image": {
+                "@type": "ImageObject",
+                "representativeOfPage": "True",
+                "url": "https://www.programiz.com/sites/default/files/pc_logo.svg"
+            },
+            "datePublished": "2016-11-29T07:59:25+00:00",
+            "dateModified": "2026-08-18T07:15:10+00:00",
+            "author": {
+                "@type": "Organization",
+                "name": "Programiz",
+                "url": "https://www.programiz.com/"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Programiz",
+                "url": "https://www.programiz.com/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.programiz.com/sites/default/files/pc_logo.svg",
+                    "width": "84",
+                    "height": "28"
+                }
+            }
+        }
+    ]
+}</script>
+<link rel="icon" href="/sites/default/files/favicon-compiler.png" type="image/png" />
+<link rel="alternate" type="application/rss+xml" title="Python feed" href="https://www.programiz.com/python-programming/rss.xml" />
+
+    <title>Python List sort() (with Code Visualization)</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_sADiNH4tzvUU296D1jjg_hdUVvLA6fj0YLq9_Agwr7k.css?delta=0&amp;language=en&amp;theme=programiz&amp;include=eJxli0EOwjAMBD8U4jc57RKC4iayHVr6eqAgLr3MrkaaibtPN6bEhjA1Bc06Otfo2JwVfFFY2RG6tqwsZadcW-Ia7GkO-YY-dDEvFfR_4VGwGh2M0ubxVivStanQbyPfeTtJVAgWjwIzzufogxdSOEbu" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css__GiMiQLVq9vIByqEjZxxu-cLINron_oebRUY9QDxHW4.css?delta=1&amp;language=en&amp;theme=programiz&amp;include=eJxli0EOwjAMBD8U4jc57RKC4iayHVr6eqAgLr3MrkaaibtPN6bEhjA1Bc06Otfo2JwVfFFY2RG6tqwsZadcW-Ia7GkO-YY-dDEvFfR_4VGwGh2M0ubxVivStanQbyPfeTtJVAgWjwIzzufogxdSOEbu" />
+
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/504","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJxljmsOgzAMgy_UtUdCAbzSqaUsCeNx-pWBhsb-OM5nRXFDgzYduZoEpskM1_I4ULSKWYlBN4aE9chCr-C-pI_nCF7sPXMyPmcfUSl554tcd0sPmn9hMgNnz5TC6nzMNcUTVEyKSrry253WyCKKtNfUkXvREOG-zrwCJnEftSm3Y0ET6q2fO-be4woRkdCrTRAh_3-0yRu5w3GJ","theme":"programiz","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/python-programming\/methods\/list\/sort?ajax_form=1":true},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_environment":false},"tagIds":["GTM-TKXT7MH"]},"programizRateShare":{"imagesPath":"\/modules\/custom\/programiz_rate_share\/images\/","voteUrlsEndpoints":{"504":"\/programiz-rate-share\/504\/vote-urls"}},"webform":{"xss":{"allowedTags":[""]}},"ajax":{"edit-actions-submit":{"callback":"::submitAjaxForm","event":"click","effect":"fade","speed":500,"progress":{"type":"throbber","message":""},"disable-refocus":true,"url":"\/python-programming\/methods\/list\/sort?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Submit Feedback"}}},"user":{"uid":0,"permissionsHash":"76adf1a0567d685afb4597159568c9ff38ab8c250f688cc0205cf4f092e2344a"}}</script>
+<script src="/sites/default/files/js/js_7CToSoLtniBDdYA55PeAczPnJpS0BqU3pL7AzZ3syWY.js?scope=header&amp;delta=0&amp;language=en&amp;theme=programiz&amp;include=eJxljmsKwzAMgy8UkiMFd6huihNvjssep1_Lysq6P7L8gZAuakilOayRxPm2wJ5xVKuBVVmQnTjxKuc_0kyPX1jD1ZSNanklFh1IDpCNHLlPtNYdNvhirXsRpK8LdwzbgLTfT9EZQlDRPFb0Tvwf2uQN_EtV4g"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tpntqn"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tpntqn"></script>
+
+  </head>
+  <body>
+    <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKXT7MH"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="main--backdrop"></div>
+
+<main class="soft-bg ">
+
+  <header class="main-nav d-flex flex-column justify-content-center">
+    
+    <nav>
+      <div class="container flex-1">
+        <div class="d-flex align-items-center p-relative">
+          <button type="button" class="main-nav__menu-btn d-lg-none d-flex" aria-label="Menu">
+            <svg class="programiz-icon">
+              <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#menu"></use>
+            </svg>
+          </button>
+
+          <div class="brand">
+            <a href="/" title="Programiz">
+              <img class="d-lg-none" src="/sites/default/files/sp_logo.svg" width="28" height="28" alt="Programiz">
+              <img class="d-none d-lg-block" src="/sites/default/files/pc_logo.svg" width="84" height="28" alt="Programiz">
+            </a>
+          </div>
+
+                      <div class="navigation d-none d-lg-flex align-items-center">
+                <div>
+    <div id="block-programiz-static-delta181">
+  
+    
+      
+            <div><a class="navigation__node" href="#" title="Programming Examples" id="navigation-examples">
+  <span class="navigation__node__label"> Online Compilers</span>
+  <svg class="programiz-icon programiz-icon--smallest navigation__node__icon">
+    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#chevron-down" xmlns:xlink="http://www.w3.org/1999/xlink" />
+  </svg>
+</a>
+
+<a class="navigation__node" href="#" title="Programming Tutorials" id="navigation-tutorials"><span class="navigation__node__label">Tutorials</span>
+  <svg class="programiz-icon programiz-icon--smallest navigation__node__icon">
+    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#chevron-down" xmlns:xlink="http://www.w3.org/1999/xlink" />
+  </svg>
+</a></div>
+      
+  </div>
+
+  </div>
+
+            </div>
+          
+                        <div>
+    <div id="block-programiz-header-search">
+  
+    
+      <form class="search-api-page-block-form-simplest-programming-tutorials-f search-api-page-block-form search-form search-block-form container-inline" role="search" data-drupal-selector="search-api-page-block-form-simplest-programming-tutorials-f" action="/python-programming/methods/list/sort" method="post" id="search-api-page-block-form-simplest-programming-tutorials-f" accept-charset="UTF-8">
+  <input autocomplete="off" data-drupal-selector="form-accfcw5-uumdwevp1mywzlgvotm-zf2ljsnmxki6t6q" type="hidden" name="form_build_id" value="form-accFCW5_UUMDwEvp1mYwZLgVOtM-Zf2lJSNmxKI6t6Q" />
+<input data-drupal-selector="edit-search-api-page-block-form-simplest-programming-tutorials-f" type="hidden" name="form_id" value="search_api_page_block_form_simplest_programming_tutorials_f" />
+<div class="search-input search-api-page-search-form-simplest-programming-tutorials-f js-form-wrapper form-wrapper" data-drupal-selector="edit-search-input-wrapper" id="edit-search-input-wrapper"><div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper" id="edit-actions"><input class="search-form__submit search-input__form-submit button js-form-submit form-submit" hidden="hidden" data-drupal-selector="edit-submit" type="submit" id="edit-submit" name="op" value="Search" />
+</div>
+<button type="button" class="search-input__clear btn" aria-label="Clear search"><svg class="programiz-icon"><use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use></svg></button><button type="button" class="btn btn--clear c-default" aria-label="Open search"><svg class="programiz-icon programiz-icon--small search-input__icon"><use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#search"></use></svg></button><div class="js-form-item form-item form-type-search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." class="search-input__control form-search" placeholder="Search tutorials &amp; examples" data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" />
+
+        </div>
+</div>
+
+</form>
+
+  </div>
+<div id="block-programiz-nav-pro-cta">
+  
+    
+      <div class="get-app-link-wrapper animated get-app-link-wrapper--closed-state" style="display: flex;">
+  <a class="get-app-link" href="https://programiz.pro/learn/master-python" target="_blank" rel="nofollow" title="Try Programiz PRO">
+    <p class="app-link-items app-text app-link-items--closed-state"><span>Try </span><span>Programiz </span>PRO</p>
+  </a>
+</div>
+
+  </div>
+
+  </div>
+
+                  </div>
+      </div>
+
+            <div class="main-nav__progress-bar-wrapper">
+        <div class="progress-bar"></div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="sub-menu--backdrop"></div>
+        <div>
+    <div id="block-programiz-nav-tutorials-submenu">
+  
+    
+      <div class="sub-menu sub-menu--sp sub-menu--sp--tutorial-examples sub-menu__mobile-head-wrap">
+  <div class="sub-menu__wrap">
+    <div class="sub-menu__head">
+      <div class="sub-menu__tab">
+        <div class="sub-menu__tab__head">
+                    <button class="sub-menu__tab__node sub-menu__tab__node--courses">Compilers</button>
+          <button class="sub-menu__tab__node sub-menu__tab__node--explore">Tutorials</button>
+        </div>
+                <div class="sub-menu__tab__body sub-menu__tab__body--courses d-none"></div>
+        <div class="sub-menu__tab__body sub-menu__tab__body--explore">
+                      <button type="button" title="Python" class="sub-menu__tab__list-node sub-menu__tab__list-node--active" data-language="python">Python</button>
+                      <button type="button" title="JavaScript" class="sub-menu__tab__list-node" data-language="javascript">JavaScript</button>
+                      <button type="button" title="TypeScript" class="sub-menu__tab__list-node" data-language="typescript">TypeScript</button>
+                      <button type="button" title="SQL" class="sub-menu__tab__list-node" data-language="sql">SQL</button>
+                      <button type="button" title="HTML" class="sub-menu__tab__list-node" data-language="html">HTML</button>
+                      <button type="button" title="CSS" class="sub-menu__tab__list-node" data-language="css">CSS</button>
+                      <button type="button" title="C" class="sub-menu__tab__list-node" data-language="c">C</button>
+                      <button type="button" title="C++" class="sub-menu__tab__list-node" data-language="cpp">C++</button>
+                      <button type="button" title="Java" class="sub-menu__tab__list-node" data-language="java">Java</button>
+                      <button type="button" title="R" class="sub-menu__tab__list-node" data-language="r">R</button>
+                      <button type="button" title="Ruby" class="sub-menu__tab__list-node" data-language="ruby">Ruby</button>
+                      <button type="button" title="RUST" class="sub-menu__tab__list-node" data-language="rust">RUST</button>
+                      <button type="button" title="Golang" class="sub-menu__tab__list-node" data-language="golang">Golang</button>
+                      <button type="button" title="Kotlin" class="sub-menu__tab__list-node" data-language="kotlin">Kotlin</button>
+                      <button type="button" title="Swift" class="sub-menu__tab__list-node" data-language="swift">Swift</button>
+                      <button type="button" title="C#" class="sub-menu__tab__list-node" data-language="csharp">C#</button>
+                      <button type="button" title="DSA" class="sub-menu__tab__list-node" data-language="dsa">DSA</button>
+                  </div>
+      </div>
+
+      <button type="button" class="btn btn--skeleton menu-hide-trigger" aria-label="Close menu">
+        <svg class="programiz-icon">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+        </svg>
+      </button>
+    </div>
+
+    <div class="tabbed-content tabbed-content--no-border">
+      
+      <div class="tabbed-content__right tabbed-content__right--courses">
+        <div class="sub-menu__contents sub-menu--mobile sub-menu__contents--courses px-6x" id="m-courses">
+          <div class="sub-menu__links">
+            <div class="sub-menu__links__column sub-menu__links__column--left">
+              <div class="sub-menu__link">
+                <div class="nav-compiler__wrap--mobile">
+                                      <a href="/python-programming/online-compiler/" title="Online Python Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#python"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Python</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/javascript/online-compiler/" title="Online JavaScript Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#js"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online JavaScript</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/sql/online-compiler" title="Online SQL Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#database"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online SQL</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/java-programming/online-compiler/" title="Online Java Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#java"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Java</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/html/online-compiler" title="Online HTML Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#html"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online HTML</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/c-programming/online-compiler/" title="Online C Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online C</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/cpp-programming/online-compiler/" title="Online C++ Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#cpp"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online C++</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/csharp-programming/online-compiler/" title="Online C# Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c-sharp"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online C#</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/php/online-compiler/" title="Online PHP Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#php"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online PHP</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/swift/online-compiler/" title="Online Swift Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#swift"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Swift</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/kotlin-programming/online-compiler/" title="Online Kotlin Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#kotlin"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Kotlin</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/typescript/online-compiler/" title="Online TypeScript Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#typescript"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online TypeScript</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/golang/online-compiler/" title="Online Go Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#go"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Go</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/rust/online-compiler/" title="Online Rust Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#rust"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Rust</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/scala/online-compiler/" title="Online Scala Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#scala"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Scala</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/dart/online-compiler/" title="Online Dart Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#dart"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Dart</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/r/online-compiler/" title="Online R Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#r"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online R</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/ruby/online-compiler/" title="Online Ruby Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#ruby"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Ruby</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabbed-content__right tabbed-content__right--explore">
+                <div class="sub-menu__contents sub-menu--mobile sub-menu__contents--python" id="m-python">
+          <div class="sub-menu__links">
+                          <div class="sub-menu__links__column sub-menu__links__column--left">
+                <h4 class="sub-menu__links__column__title">Popular Tutorials</h4>
+                <div class="sub-menu__link">
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="Getting Started With Python" href="/python-programming/getting-started" class="sub-menu__link__column">Getting Started With Python</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="Python if Statement" href="/python-programming/if-elif-else" class="sub-menu__link__column">Python if Statement</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="while Loop in Python" href="/python-programming/while-loop" class="sub-menu__link__column">while Loop in Python</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="Python Lists" href="/python-programming/list" class="sub-menu__link__column">Python Lists</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="Dictionaries in Python" href="/python-programming/dictionary" class="sub-menu__link__column">Dictionaries in Python</a>
+                      </div>
+                    </div>
+                                  </div>
+                <a title="Python Tutorials" href="/python-programming" class="d-flex align-items-center font-weight-500">
+                  Start Learning Python
+                  <svg class="programiz-icon programiz-icon--small ml-2x">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                  </svg>
+                </a>
+              </div>
+            
+            
+                          <div class="sub-menu__links__column sub-menu__links__column--right">
+                <h4 class="sub-menu__links__column__title">Reference Materials</h4>
+                <div class="sub-menu__link">
+                                      <div class="sub-menu__link__row">
+                      <a href="/python-programming/methods/built-in" title="Built-in Functions" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        Built-in Functions
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <a href="/python-programming/methods/list" title="List Methods" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        List Methods
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <a href="/python-programming/methods/dictionary" title="Dictionary Methods" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        Dictionary Methods
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <a href="/python-programming/methods/string" title="String Methods" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        String Methods
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                    <a title="Python References" href="/python-programming/methods" class="d-flex align-items-center font-weight-500">
+                    View all
+                    <svg class="programiz-icon programiz-icon--small ml-2x">
+                      <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+                      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-menu sub-menu--pc sub-menu--pc--pro">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10">
+        <div class="sub-menu__wrap">
+          <div class="tabbed-content tabbed-content--no-border">
+            <div class="tabbed-content__left tabbed-content__left--small">
+              <div class="tabbed-link-container">
+                                  <div class="tabbed-link">
+                    <button type="button" class="d-flex tabbed-link__node tabbed-link__node--active" data-type="courses">
+                      <span>Learn</span>
+                    </button>
+                  </div>
+                                  <div class="tabbed-link">
+                    <button type="button" class="d-flex tabbed-link__node" data-type="practices">
+                      <span>Practice</span>
+                    </button>
+                  </div>
+                                  <div class="tabbed-link">
+                    <button type="button" class="d-flex tabbed-link__node" data-type="challenges">
+                      <span>Compete</span>
+                    </button>
+                  </div>
+                              </div>
+            </div>
+
+                          <div class="tabbed-content__right">
+                <div class="sub-menu__contents sub-menu__contents--courses" id="t-courses">
+                  <div class="sub-menu__cta mb-0x" style="flex-wrap: nowrap;">
+                    <div style="flex-grow: 1;">
+                      <h4>Certification Courses</h4>
+                      <p class="mb-4x">Created with over a decade of experience and thousands of feedback.</p>
+                    </div>
+                    <button type="button" class="btn btn--skeleton" aria-label="Close menu">
+                      <svg class="programiz-icon">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="sub-menu__links">
+                    <div class="sub-menu__links__column sub-menu__links__column--left">
+                      <div class="sub-menu__link">
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn Python" href="https://programiz.pro/learn/master-python" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn Python
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn HTML" href="https://programiz.pro/course/learn-html" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn HTML
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn JavaScript" href="https://programiz.pro/learn/master-javascript" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn JavaScript
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn SQL" href="https://programiz.pro/course/learn-sql-basics" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn SQL
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn DSA" href="https://programiz.pro/course/dsa-with-python" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn DSA
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn C" href="https://programiz.pro/learn/master-c-programming" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn C
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn C++" href="https://programiz.pro/learn/master-cpp" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn C++
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn Java" href="https://programiz.pro/learn/master-java" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn Java
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                              </div>
+                      <a title="View all Courses on PRO" href="https://programiz.pro/courses" class="d-flex align-items-center font-weight-500">
+                        View all Courses on
+                        <img src="/themes/custom/programiz/assets/programiz-pro-mini-logo.svg" alt="Programiz Pro Logo" class="ml-1x" style="width: 32px;" />
+                        <svg class="programiz-icon programiz-icon--small ml-2x">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-menu sub-menu--pc sub-menu--pc--tutorial">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10">
+        <div class="sub-menu__wrap">
+          <div class="tabbed-content tabbed-content--no-border">
+            <div class="tabbed-content__left tabbed-content__left--small">
+              <div class="tabbed-link-container">
+                                                      <div class="tabbed-link">
+                      <button type="button" title="Python" class="d-flex tabbed-link__node tabbed-link__node--active" data-language="python">
+                        <span>Python</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="JavaScript" class="d-flex tabbed-link__node" data-language="javascript">
+                        <span>JavaScript</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="TypeScript" class="d-flex tabbed-link__node" data-language="typescript">
+                        <span>TypeScript</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="SQL" class="d-flex tabbed-link__node" data-language="sql">
+                        <span>SQL</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="HTML" class="d-flex tabbed-link__node" data-language="html">
+                        <span>HTML</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="CSS" class="d-flex tabbed-link__node" data-language="css">
+                        <span>CSS</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="C" class="d-flex tabbed-link__node" data-language="c">
+                        <span>C</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="C++" class="d-flex tabbed-link__node" data-language="cpp">
+                        <span>C++</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="Java" class="d-flex tabbed-link__node" data-language="java">
+                        <span>Java</span>
+                      </button>
+                    </div>
+                                                                                                                                                                                                                                                                                                                                  <div class="tabbed-link">
+                  <button type="button" title="More languages" class="d-flex tabbed-link__node" data-language="more-language">
+                    <span>More languages</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabbed-content__right">
+              <div class="sub-menu__contents sub-menu__contents--python" id="t-python">
+                
+                <div class="sub-menu__links">
+                                      <div class="sub-menu__links__column sub-menu__links__column--left">
+                      <h4 class="sub-menu__links__column__title">Popular Tutorials</h4>
+                      <div class="sub-menu__link">
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Getting Started With Python" href="/python-programming/getting-started" class="sub-menu__link__column">Getting Started With Python</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Python if Statement" href="/python-programming/if-elif-else" class="sub-menu__link__column">Python if Statement</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="while Loop in Python" href="/python-programming/while-loop" class="sub-menu__link__column">while Loop in Python</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Python Lists" href="/python-programming/list" class="sub-menu__link__column">Python Lists</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Dictionaries in Python" href="/python-programming/dictionary" class="sub-menu__link__column">Dictionaries in Python</a>
+                            </div>
+                          </div>
+                                              </div>
+                      <a title="Python tutorials" href="/python-programming" class="d-flex align-items-center font-weight-500 d-lg-none">
+                        Start Learning Python
+                        <svg class="programiz-icon programiz-icon--small ml-2x">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                      <a title="All Python tutorials" href="/python-programming" class="d-flex align-items-center font-weight-600 article-font-size sub-menu-all-tutorials-link">
+                        <span>All Python Tutorials</span>
+                        <svg class="programiz-icon programiz-icon--medium">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                  
+                                      <div class="sub-menu__links__column sub-menu__links__column--right">
+                      <h4 class="sub-menu__links__column__title">Reference Materials</h4>
+                      <div class="sub-menu__link">
+                                                  <div class="sub-menu__link__row">
+                            <a title="Built-in Functions" href="/python-programming/methods/built-in" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              Built-in Functions
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <a title="List Methods" href="/python-programming/methods/list" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              List Methods
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <a title="Dictionary Methods" href="/python-programming/methods/dictionary" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              Dictionary Methods
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <a title="String Methods" href="/python-programming/methods/string" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              String Methods
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                              </div>
+                      <a title="Python References" href="/python-programming/methods" class="d-flex align-items-center font-weight-500">
+                        View all
+                        <svg class="programiz-icon programiz-icon--small ml-2x">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                                        <button type="button" class="btn btn--skeleton" aria-label="Close menu">
+                      <svg class="programiz-icon">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+                      </svg>
+                    </button>
+                                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  </div>
+
+  
+        <div>
+    <div id="block-programiz-nav-examples-submenu">
+  
+    
+      <div class="sub-menu sub-menu--pc sub-menu--pc--examples">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10">
+        <div class="sub-menu__wrap">
+          <div class="tabbed-content tabbed-content--no-border">
+            <div class="nav-compiler__wrap">
+                              <a href="/python-programming/online-compiler/" title="Online Python Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#python"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Python<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/javascript/online-compiler/" title="Online JavaScript Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#js"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">JavaScript<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/sql/online-compiler" title="Online SQL Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#database"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">SQL<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/java-programming/online-compiler/" title="Online Java Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#java"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Java<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/html/online-compiler" title="Online HTML Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#html"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">HTML<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/c-programming/online-compiler/" title="Online C Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">C<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/cpp-programming/online-compiler/" title="Online C++ Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#cpp"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">C++<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/csharp-programming/online-compiler/" title="Online C# Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c-sharp"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">C#<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/php/online-compiler/" title="Online PHP Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#php"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">PHP<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/swift/online-compiler/" title="Online Swift Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#swift"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Swift<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/kotlin-programming/online-compiler/" title="Online Kotlin Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#kotlin"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Kotlin<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/typescript/online-compiler/" title="Online TypeScript Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#typescript"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">TypeScript<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/golang/online-compiler/" title="Online Go Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#go"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Go<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/rust/online-compiler/" title="Online Rust Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#rust"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Rust<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/scala/online-compiler/" title="Online Scala Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#scala"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Scala<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/dart/online-compiler/" title="Online Dart Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#dart"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Dart<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/r/online-compiler/" title="Online R Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#r"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">R<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/ruby/online-compiler/" title="Online Ruby Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#ruby"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Ruby<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                          </div>
+            <button type="button" class="btn btn--skeleton btn--nav-close" aria-label="Close menu">
+              <svg class="programiz-icon">
+                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  </div>
+
+  
+  <a id="main-content" tabindex="-1"></a>
+  <div class="contents">
+    <div class="container">
+
+      <div class="row">
+        <div class="col-sm-12 d-md-flex">
+
+                      <aside class="left-bar left-bar--large-r-margin d-none d-lg-block">
+                <div>
+    <div id="block-programiz-topics-related-python">
+  
+    
+      <div class="views-element-container"><div class="views-sidebar js-view-dom-id-e164bb0b4715a385bcb7d192d3c6eb76861a908a425e06f269d84694b666e5b9">
+  
+  
+  
+
+  
+  
+  
+
+  <div class="card-alt mb-10x d-block mobile-sidebar-tab"><h3 class="grouped-card-title">Python Tutorials</h3><div class="list">
+  
+  <ul class="related-topic-list">
+
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/python-programming/tutorial" hreflang="und">Python 3 Tutorial</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/python-programming/datetime" hreflang="und">Python datetime</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/python-programming/string" hreflang="und">Python Strings</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/python-programming/keyword-list" hreflang="und">List of Keywords in Python</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/python-programming/methods/built-in/sorted" hreflang="und">Python sorted()</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/python-programming/tuple" hreflang="und">Python Tuples</a></span></div></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+  </div>
+<div id="block-programiz-refsidebar-python-125">
+  
+    
+      <div class="card-alt mb-10x d-block mobile-sidebar-tab fixed-height">
+    <h3>Python List Methods</h3>
+<div class="list list--active-right">
+<ul>
+  <li><a href="/python-programming/methods/list/index" title="Python index()">Python List index()</a></li>
+  <li><a href="/python-programming/methods/list/append" title="Python append()">Python List append()</a></li>
+  <li><a href="/python-programming/methods/list/extend" title="Python extend()">Python List extend()</a></li>
+  <li><a href="/python-programming/methods/list/insert" title="Python insert()">Python List insert()</a></li>
+  <li><a href="/python-programming/methods/list/remove" title="Python remove()">Python List remove()</a></li>
+  <li><a href="/python-programming/methods/list/count" title="Python count()">Python List count()</a></li>
+  <li><a href="/python-programming/methods/list/pop" title="Python pop()">Python List pop()</a></li>
+  <li><a href="/python-programming/methods/list/reverse" title="Python reverse()">Python List reverse()</a></li>
+  <li><a href="/python-programming/methods/list/sort" title="Python sort()">Python List sort()</a></li>
+  <li><a href="/python-programming/methods/list/copy" title="Python copy()">Python List copy()</a></li>
+  <li><a href="/python-programming/methods/list/clear" title="Python clear()">Python List clear()</a></li>
+</ul></div>
+
+</div>
+
+  </div>
+<div id="block-programiz-static-delta188">
+  
+    
+      
+            <div><style>
+    .ad1 {display:none; }
+    @media(min-width: 992px) { .ad1 {display: block; width: 300px; min-height: 250px; margin: 32px 0; text-align: center; } }
+    </style>
+    <div class="ad1">
+    <div id="div-gpt-ad-Programizcom36792"></div>
+
+    <!-- <div id="div-gpt-ad-Programizcom39462" style="margin: 0px auto; text-align: center;"></div>  -->
+    </div></div>
+      
+  </div>
+<div id="block-programiz-static-delta189">
+  
+    
+      
+            <div><style>
+    .ad2 {display:none; }
+    @media(min-width: 992px) { .ad2 {display: block; max-width: 300px; height: 600px; margin: 32px auto 16px; text-align: center;} }
+    </style>
+    
+    <div class="ad2">
+    <div id="div-gpt-ad-Programizcom36787">
+    </div>
+    </div>
+    <div id="div-gpt-ad-Programizcom40396">
+    </div></div>
+      
+  </div>
+<div id="block-programiz-static-delta231">
+  
+    
+      
+            <div><div class="sticky-sidebar-advertisement ad3">
+
+<!-- <div id="div-gpt-ad-Programizcom38582" style="margin: 0 auto; text-align: center;"></div> -->
+<div id="div-gpt-ad-Programizcom39462" style="margin: 0 auto 4px; text-align: center;"></div>
+<div id="div-gpt-ad-Programizcom38583" style="margin: 4px auto; text-align: center;"></div>
+</div></div>
+      
+  </div>
+
+  </div>
+
+            </aside>
+          
+          <div class="right-bar">
+                            <div>
+    <div id="block-programiz-static-delta102">
+  
+    
+      
+            <div><style>
+    #programizcom47948 {display: none; }
+    #programizcom47949 {display: block;}
+    @media(min-width: 992px) { #programizcom47948 {display: block;} #programizcom47949 {display: none;}}
+</style>
+<!-- TAGNAME: PL Top Desktop 728x90 -->
+<div id="programizcom47948" class="content-top-ad" style="height:90px; width:728px; margin-bottom: 24px;">
+</div>
+
+<!-- TAGNAME: PL Top Mobile 300x250 -->
+<div id="programizcom47949" class="content-top-ad" style="min-height:250px; margin-bottom: 24px;">
+</div></div>
+      
+  </div>
+
+  </div>
+
+            
+            <div class="editor-contents">
+                                <div>
+    <div id="block-programiz-page-title">
+  
+    
+      
+  <h1>
+<span>Python List sort()</span>
+</h1>
+
+
+  </div>
+
+  </div>
+
+              
+                                <div>
+    <div data-drupal-messages-fallback class="hidden"></div><div id="block-programiz-content">
+  
+    
+      <div class="node clearfix">
+
+  
+    
+
+      <p class="editor-contents__short-description">In this tutorial, we will learn about the Python sort() method with the help of examples.</p>
+  
+  
+  <div class="editor-contents__body">
+    
+            <div><p>The <code>sort()</code> method can be used to sort a list in either ascending or descending order. It also allows us to sort a list based on a function (such as <code>len()</code> to sort a list based on length of its items).</p>
+
+<p>Here's a quick example:</p>
+
+<pre class="python-exec visualizer"><code>numbers = [11, 3, 7, 5, 2]
+
+# Sort in ascending order
+numbers.sort()
+print(f'Ascending order: {numbers}')
+
+# Sort in descending order
+numbers.sort(reverse=True)
+print(f'Descending order: {numbers}')</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre><samp>Ascending order: [2, 3, 5, 7, 11]
+Descending order: [11, 7, 5, 3, 2]</samp></pre>
+
+<hr>
+
+<h2 id="syntax">sort() Syntax</h2>
+
+<p>The syntax of <code>sort()</code> is:</p>
+
+<pre><code>numbers.sort(reverse=False, key=None)</code></pre>
+
+<p><strong>Arguments</strong></p>
+
+<p><code>sort()</code> allows two optional <a href="/python-programming/function-argument" title="Python Keyword Arguments">keyword arguments</a>:</p>
+
+<ul>
+  <li><code>reverse</code> - If omitted, defaults to <code>False</code>. If <code>True</code> is passed, list is sorted in descending order.</li>
+  <li><code>key</code> - If omitted, defaults to <code>None</code>. If a function is passed as <code>key</code>, items are sorted based on values returned by the function.</li>
+</ul>
+
+<p><div id="block-inject-pubgalaxy_ad_middle" class="block-inject block-inject-pubgalaxy_ad_middle">
+            <div><style>
+    #div-gpt-ad-Programizcom37046 {display:none; width: 728px; height: 90px; }
+    #div-gpt-ad-Programizcom36796 {display: block;}
+    @media(min-width: 992px) { #div-gpt-ad-Programizcom37046 {display: block;} #div-gpt-ad-Programizcom36796 {display: none;}}
+    </style>
+    
+    <div id="div-gpt-ad-Programizcom37046" style="margin: 32px 0;">
+    </div>
+    
+    <div id="div-gpt-ad-Programizcom36796" style="margin: 32px 0; min-height: 250px;">
+    </div></div>
+      </div><div class="clearfix"></div><p><strong>Return Value</strong></p>
+
+<p><code>sort()</code> doesn't return any value (returns <code>None</code>).</p>
+
+<hr>
+
+<h2 id="strings">Example: Sorting String Items</h2>
+
+<p>If a list contains strings as its items, <code>sort()</code> arranges them in alphabetical order.</p>
+
+<pre class="python-exec visualizer"><code>models = ["Gemini", "ChatGPT", "Claude"]
+
+# Sort in alphabetical order
+models.sort()
+print(f'Alphabetical: {models}')
+
+# Sort in reverse alphabetical order
+models.sort(reverse=True)
+print(f'Reverse alphabetical: {models}')</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre><samp>Alphabetical: ['ChatGPT', 'Claude', 'Gemini']
+Reverse alphabetical: ['Gemini', 'Claude', 'ChatGPT']</samp></pre>
+
+<p class="note-tip"><strong>Note:</strong> If a list contains both strings and numbers, <code>sort()</code> raises <code>TypeError</code> because they are not comparable.</p>
+
+<hr>
+
+<h2 id="key">Example: Sort Based on String's Length</h2>
+
+<p>As mentioned, <code>sort()</code> takes an optional <code>key</code> argument, which allows us to sort items based on a function.</p>
+
+<p>For example, passing <code>len</code> as <code>key</code> sorts the items based on their length. It's because <code>len()</code> returns the length of a string.</p>
+
+<pre class="python-exec visualizer"><code>models = ["Gemini", "Opus", "Kimi K3"]
+
+# Sort by length
+models.sort(key=len)
+print(models)
+
+# Sort by length in reverse order
+models.sort(reverse=True, key=len)
+print(models)</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre><samp>['Opus', 'Gemini', 'Kimi K3']
+['Kimi K3', 'Gemini', 'Opus']</samp></pre>
+
+<hr>
+
+<h2 id="sort-function">Example: Sort Based on a Function</h2>
+
+<p>We can also sort items based on a custom function. In this example, we'll use a <a href="/python-programming/anonymous-function" title="Python lambda">lambda function</a> to sort a list of tuples.</p>
+
+<pre class="python-exec visualizer"><code>models = [("Claude", 2023), ("DeepSeek", 2025), ("ChatGPT", 2022)]
+
+# Sort based on release date
+models.sort(key=lambda model: model[1])
+print(models)
+
+# Sort by latest release date
+models.sort(key=lambda model: model[1], reverse=True)
+print(models)</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre><samp>[('ChatGPT', 2022), ('Claude', 2023), ('DeepSeek', 2025)]
+[('DeepSeek', 2025), ('Claude', 2023), ('ChatGPT', 2022)]</samp></pre>
+
+<p>Here, our function <code>lambda model: model[1]</code> returns the second element of a tuple, which is the release date. The <code>sort()</code> function sorts the list items (tuples) based on it.</p>
+<p><strong>Also Read:</strong></p>
+
+<ul>
+  <li><a href="https://www.pr/python-programming/methods/built-in/sorted" title="Python sorted() Function">Python sorted() Function</a> - Sort items of any iterable and return a list.</li>
+  <li><a href="/python-programming/methods/list/reverse" title="Python list reverse()">Python list reverse()</a> - Reverse items of a list.</li>
+</ul></div>
+      <section class="vote-share-wrapper">
+  <div class="share-wrapper">
+    <span>Share on:</span>
+    <div class="share-buttons-container">
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.programiz.com%2Fpython-programming%2Fmethods%2Flist%2Fsort">
+          <img src="/modules/custom/programiz_rate_share/images/facebook.svg" alt="Share on Facebook" width="32" height="32">
+        </a>
+      </div>
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://twitter.com/intent/tweet?text=Check+this+amazing+article%3A+Python+List+sort%28%29&amp;via=programiz&amp;url=https%3A%2F%2Fwww.programiz.com%2Fpython-programming%2Fmethods%2Flist%2Fsort">
+          <img src="/modules/custom/programiz_rate_share/images/twitter.svg" alt="Share on X (Twitter)" width="32" height="32">
+        </a>
+      </div>
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://api.whatsapp.com//send?text=Check%20this%20amazing%20article%20on%20Python%20List%20sort%28%29%3A%20https%3A%2F%2Fwww.programiz.com%2Fpython-programming%2Fmethods%2Flist%2Fsort">
+          <img src="/modules/custom/programiz_rate_share/images/whatsapp.svg" alt="Share on WhatsApp" width="32" height="32">
+        </a>
+      </div>
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.programiz.com%2Fpython-programming%2Fmethods%2Flist%2Fsort">
+          <img src="/modules/custom/programiz_rate_share/images/linkedin.svg" alt="Share on LinkedIn" width="32" height="32">
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="vote-wrapper">
+    <span>Did you find this article helpful?</span>
+    <div class="vote-container" data-nid="504">
+      <div class="vote-up" role="button" tabindex="0" aria-label="Like this article">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 36C27.9411 36 36 27.9411 36 18C36 8.05887 27.9411 0 18 0C8.05887 0 0 8.05887 0 18C0 27.9411 8.05887 36 18 36Z" fill="#FFCC4D"/>
+          <path d="M18.0005 21.0014C14.3775 21.0014 11.9735 20.5794 9.00049 20.0014C8.32149 19.8704 7.00049 20.0014 7.00049 22.0014C7.00049 26.0014 11.5955 31.0014 18.0005 31.0014C24.4045 31.0014 29.0005 26.0014 29.0005 22.0014C29.0005 20.0014 27.6795 19.8694 27.0005 20.0014C24.0275 20.5794 21.6235 21.0014 18.0005 21.0014Z" fill="#664500"/>
+          <path d="M9.00049 22C9.00049 22 12.0005 23 18.0005 23C24.0005 23 27.0005 22 27.0005 22C27.0005 22 25.0005 26 18.0005 26C11.0005 26 9.00049 22 9.00049 22Z" fill="white"/>
+          <path d="M12.0017 17C13.3824 17 14.5017 15.433 14.5017 13.5C14.5017 11.567 13.3824 10 12.0017 10C10.621 10 9.50171 11.567 9.50171 13.5C9.50171 15.433 10.621 17 12.0017 17Z" fill="#664500"/>
+          <path d="M24.0002 17C25.381 17 26.5002 15.433 26.5002 13.5C26.5002 11.567 25.381 10 24.0002 10C22.6195 10 21.5002 11.567 21.5002 13.5C21.5002 15.433 22.6195 17 24.0002 17Z" fill="#664500"/>
+        </svg>
+      </div>
+      <div class="vote-down" role="button" tabindex="0" aria-label="Dislike this article">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 36C27.9411 36 36 27.9411 36 18C36 8.05887 27.9411 0 18 0C8.05887 0 0 8.05887 0 18C0 27.9411 8.05887 36 18 36Z" fill="#FFCC4D"/>
+          <path d="M25.4849 27.3751C25.4399 27.1961 24.3169 22.9961 17.9999 22.9961C11.6819 22.9961 10.5599 27.1961 10.5149 27.3751C10.4599 27.5921 10.5579 27.8171 10.7519 27.9291C10.9469 28.0401 11.1909 28.0071 11.3519 27.8521C11.3709 27.8331 13.3059 25.9961 17.9999 25.9961C22.6939 25.9961 24.6299 27.8331 24.6479 27.8511C24.7439 27.9461 24.8719 27.9961 24.9999 27.9961C25.0839 27.9961 25.1689 27.9751 25.2459 27.9321C25.4419 27.8201 25.5399 27.5931 25.4849 27.3751Z" fill="#664500"/>
+          <path d="M12.0024 17C13.3832 17 14.5024 15.433 14.5024 13.5C14.5024 11.567 13.3832 10 12.0024 10C10.6217 10 9.50244 11.567 9.50244 13.5C9.50244 15.433 10.6217 17 12.0024 17Z" fill="#664500"/>
+          <path d="M24.0005 17C25.3812 17 26.5005 15.433 26.5005 13.5C26.5005 11.567 25.3812 10 24.0005 10C22.6198 10 21.5005 11.567 21.5005 13.5C21.5005 15.433 22.6198 17 24.0005 17Z" fill="#664500"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="page-feedback-form" style="display: none;">
+          <div id="webform-submission-article-dislike-feedback-node-504-form-ajax-content" tabindex="-1"><div id="webform-submission-article-dislike-feedback-node-504-form-ajax" class="webform-ajax-form-wrapper" data-effect="fade" data-progress-type="throbber"><form class="webform-submission-form webform-submission-add-form webform-submission-article-dislike-feedback-form webform-submission-article-dislike-feedback-add-form webform-submission-article-dislike-feedback-node-504-form webform-submission-article-dislike-feedback-node-504-add-form" data-drupal-selector="webform-submission-article-dislike-feedback-node-504-add-form" action="/python-programming/methods/list/sort" method="post" id="webform-submission-article-dislike-feedback-node-504-add-form" accept-charset="UTF-8">
+  
+  <input data-drupal-selector="edit-url" type="hidden" name="url" value="https://www.programiz.com/python-programming/methods/list/sort" />
+<div id="edit-page-feedback-header" class="js-webform-type-webform-markup webform-type-webform-markup js-form-item form-item form-type-webform-markup js-form-type-webform-markup form-item-page-feedback-header js-form-item-page-feedback-header form-no-label">
+        Sorry about that.
+How can we improve it?
+
+        </div>
+<div class="js-webform-type-textarea webform-type-textarea js-form-item form-item form-type-textarea js-form-type-textarea form-item-dislike-feedback js-form-item-dislike-feedback form-no-label">
+      <label for="edit-dislike-feedback" class="visually-hidden js-form-required form-required">Feedback</label>
+        <div>
+  <textarea class="form__control form__control--textarea form-textarea required resize-vertical" data-drupal-selector="edit-dislike-feedback" id="edit-dislike-feedback" name="dislike_feedback" rows="5" cols="60" placeholder="Enter your message..." required="required"></textarea>
+</div>
+
+        </div>
+
+
+                      <div  data-drupal-selector="edit-captcha" class="captcha captcha-type-challenge--cloudflare-turnstile" data-nosnippet>
+                    <div class="captcha__element">
+            <input data-drupal-selector="edit-captcha-sid" type="hidden" name="captcha_sid" value="449347" />
+<input data-drupal-selector="edit-captcha-token" type="hidden" name="captcha_token" value="37uCHlwDYdKiQbWZbvksFX5BKN5IphuQ03XzuunlcK0" />
+<input data-drupal-selector="edit-captcha-response" type="hidden" name="captcha_response" value="Cloudflare Turnstile" />
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAEPdFot9oRkTSD5L" data-theme="light" data-drupal-selector="edit-turnstile-widget"></div>
+<input data-drupal-selector="edit-captcha-cacheable" type="hidden" name="captcha_cacheable" value="1" />
+
+          </div>
+                            </div>
+            <div data-drupal-selector="edit-actions" class="form-actions webform-actions js-form-wrapper form-wrapper" id="edit-actions"><input class="webform-button--submit btn btn-submit-feedback btn--block-sp button button--primary js-form-submit form-submit" data-drupal-selector="edit-actions-submit" data-disable-refocus="true" type="submit" id="edit-actions-submit" name="op" value="Submit Feedback" />
+
+</div>
+<input autocomplete="off" data-drupal-selector="form-sa-qpbfdaqe5me-eqpsxhjhjv4xqec9patq-mtbdppi" type="hidden" name="form_build_id" value="form-Sa-qpbfDaQe5mE_eqPSXHJhjV4xqec9PAtq_mtBDpPI" />
+<input data-drupal-selector="edit-webform-submission-article-dislike-feedback-node-504-add-form" type="hidden" name="form_id" value="webform_submission_article_dislike_feedback_node_504_add_form" />
+
+
+  
+</form>
+</div></div>
+      </div>
+</section>
+
+  </div>
+
+  
+</div>
+
+  </div>
+
+  </div>
+
+                          </div>
+
+                          <div class="block">
+                  <div>
+    <div id="block-programiz-static-delta192">
+  
+    
+      
+            <div><style>
+    #div-gpt-ad-Programizcom36790 {display:none; }
+    #div-gpt-ad-Programizcom36794 {display: block; }
+    @media(min-width: 992px) { #div-gpt-ad-Programizcom36790 {display: block;} #div-gpt-ad-Programizcom36794 {display: none; }}
+    </style>
+    
+    <div id="div-gpt-ad-Programizcom36790" style=" margin: 32px 0 32px; height: 90px; width: 728px;">
+    </div>
+    
+    <div id="div-gpt-ad-Programizcom36794" style="margin: 32px 0 32px; min-height: 250px;">
+    </div></div>
+      
+  </div>
+<div id="block-programiz-topics-python-236">
+  
+    
+      <div class="pagination-area">
+      <div class="pagination-area__btn pagination-area__btn--prev">
+      <a href="/python-programming/methods/list/reverse" title="Python List reverse()" class="btn pagination-btn d-flex align-items-center justify-content-end">
+        <div class="btn__labels text-right">
+          <div class="btn__sub-label">Previous Tutorial:</div>
+          <div class="btn__label">Python List reverse()</div>
+        </div>
+      </a>
+    </div>
+  
+      <div class="pagination-area__btn pagination-area__btn--next">
+      <a href="/python-programming/methods/list/copy" title="Python List copy()" class="btn btn--primary pagination-btn d-flex align-items-center justify-content-end">
+        <div class="btn__labels text-right">
+          <div class="btn__sub-label">Next Tutorial:</div>
+          <div class="btn__label">Python List copy()</div>
+        </div>
+        <svg class="programiz-icon">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  </div>
+<div id="block-programiz-static-delta218">
+  
+    
+      
+            <div><style>
+    #div-gpt-ad-Programizcom37110, #div-gpt-ad-Programizcom37111 {display:none;}
+    @media(min-width: 1631px) { #div-gpt-ad-Programizcom37111 {display: block;} }
+    @media(min-width: 1911px) { #div-gpt-ad-Programizcom37110 {display: block;} #div-gpt-ad-Programizcom37111 {display: none;} }
+</style>
+
+<div id="PG_ad_r1">	
+    <div id="div-gpt-ad-Programizcom37110" class="pub-ad">
+      <script>
+		  googletag.cmd.push(function() { googletag.display('div-gpt-ad-Programizcom37110'); });
+		</script>
+    </div>
+    
+    <div id="div-gpt-ad-Programizcom37111" class="pub-ad">
+      <script>
+		googletag.cmd.push(function() { googletag.display('div-gpt-ad-Programizcom37111'); });
+	  </script>
+    </div>
+</div></div>
+      
+  </div>
+
+  </div>
+
+              </div>
+                      </div>
+        </div>
+      </div>
+
+                <div>
+    <div id="block-programiz-static-delta288">
+  
+    
+      
+            <div><!-- TAGNAME: 970x250 Desktop -->
+<div id="programizcom50174" style="margin: 20px 0;">
+</div></div>
+      
+  </div>
+<div id="block-programiz-similarterms">
+  
+    
+      <div class="views-element-container"><div class="above-bottom-recommended-articles js-view-dom-id-1c6fae6ad5fb318f0c8e13120f37d975b441f05aac7d10568a9dd71d61919309">
+  
+  
+  
+
+  
+  
+  
+
+  <div class="row"><div class="col-sm-12"><h3 class="grouped-card-title">Python References</h3></div><div class="col-md-6 col-lg-3"><a href="/python-programming/methods/list/copy"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--1"><p class="card__title">Python Library</p><p class="card__description">Python List copy()</p></div></a></div><div class="col-md-6 col-lg-3"><a href="/python-programming/methods/list/append"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--2"><p class="card__title">Python Library</p><p class="card__description">Python List append()</p></div></a></div><div class="col-md-6 col-lg-3"><a href="/python-programming/methods/list/extend"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--3"><p class="card__title">Python Library</p><p class="card__description">Python List extend()</p></div></a></div><div class="col-md-6 col-lg-3"><a href="/python-programming/methods/list/insert"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--4"><p class="card__title">Python Library</p><p class="card__description">Python List insert()</p></div></a></div></div></div>
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+  </div>
+
+  </div>
+
+      
+            
+    </div>
+  </div>
+
+      <footer class="footer">
+        <div>
+    <div id="block-programiz-static-delta214">
+  
+    
+      
+            <div><style>
+  .footer__columns {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 12px 24px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .footer__columns__item {
+    flex-grow: 1;
+  }
+
+  .footer__link-area .footer__link-area__title {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .footer__links__nodes .link-node {
+    font-weight: 500;
+  }
+
+  .footer__end {
+    margin-top: 24px;
+  }
+
+  .footer__end .copyright-text {
+    font-weight: 500;
+  }
+
+  /* Media query */
+  @media (min-width: 992px) {
+    .footer__end {
+      margin-top: 48px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="footer__columns">
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Online Compilers</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/python-programming/online-compiler" title="Python Compiler">Online Python</a>
+          </li>
+        
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/javascript/online-compiler" title="JavaScript Editor">Online JavaScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/sql/online-compiler" title="SQL Editor">Online SQL</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/c-programming/online-compiler" title="C Compiler">Online C</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/cpp-programming/online-compiler" title="C++ Compiler">Online C++</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/java-programming/online-compiler" title="Java Compiler">Online Java</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/csharp-programming/online-compiler" title="C# Compiler">Online C#</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/r/online-compiler" title="R Compiler">Online R</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/html/online-compiler" title="HTML/CSS Editor">Online HTML/CSS</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/typescript/online-compiler" title="TypeScript Editor">Online TypeScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/kotlin/online-compiler" title="Kotlin Compiler">Online Kotlin</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/golang/online-compiler" title="Go Compiler">Online Go</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/php/online-compiler" title="PHP Compiler">Online PHP</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/swift/online-compiler" title="Swift Compiler">Online Swift</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/rust/online-compiler" title="Rust Compiler">Online Rust</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/dart/online-compiler" title="Dart Compiler">Online Dart</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/scala/online-compiler" title="Scala Compiler">Online Scala</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/ruby/online-compiler" title="Ruby Compiler">Online Ruby</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Tutorials</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/python-programming" title="Python Tutorials">Learn Python</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/sql" title="SQL Tutorials">Learn SQL</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/r" title="R Tutorials">Learn R</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/html" title="HTML Tutorials">Learn HTML</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/css" title="CSS Tutorials">Learn CSS</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/javascript" title="JavaScript Tutorials">Learn JavaScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/typescript" title="TypeScript Tutorials">Learn TypeScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/java-programming" title="Java Tutorials">Learn Java</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/c-programming" title="C Tutorials">Learn C</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/cpp-programming" title="C++ Tutorials">Learn C++</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/dsa" title="Data Structures and Algorithms">Learn DSA</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/csharp-programming" title="C# Tutorials">Learn C#</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/golang" title="Go Tutorials">Learn Go</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/kotlin-programming" title="Kotlin Tutorials">Learn Kotlin</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/swift-programming" title="Swift Tutorials">Learn Swift</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/rust" title="Rust Tutorials">Learn Rust</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/ruby" title="Ruby Tutorials">Learn Ruby</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Examples</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/python-programming/examples" title="Python Examples">Python Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/r/examples" title="R Examples">R Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/javascript/examples" title="JavaScript Examples">JavaScript Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/java-programming/examples" title="Java Examples">Java Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/c-programming/examples" title="C Examples">C Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/cpp-programming/examples" title="C++ Examples">C++ Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/kotlin-programming/examples" title="Kotlin Examples">Kotlin Examples</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Company</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" id="unic-gdpr" onclick="__tcfapi(&quot;openunic&quot;);return false;" style="display:none;cursor:pointer;">Change Ad Consent</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" id="unic-ccpa" onclick="window.__uspapi('openunic')" style="display:none;cursor:pointer;">Do not sell my data</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/about-us" title="About us">About</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/contact" title="Contact us">Contact</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a title="Programiz on Youtube" href="https://www.youtube.com/channel/UCREFp3D_n8JfcDonlm7Mpyw" class="link-node">Youtube</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a title="Careers" href="/careers" class="link-node">Careers</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/advertise" title="Advertise with us">Advertising</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/privacy-policy" title="Privacy Policy">Privacy Policy</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/terms-of-use" title="Terms &amp; Conditions">Terms &amp; Conditions</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/content-policy" title="Content Policy">Content Policy</a>
+          </li>
+
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="footer__end">
+    <p class="copyright-text">© Parewa Labs Pvt. Ltd. All rights reserved.</p>
+
+    <div class="social-icons">
+      <a class="social-icons__links" href="https://www.facebook.com/programizindia/" title="Programiz on Facebook">
+        <svg class="programiz-icon programiz-icon--small">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#facebook" xmlns:xlink="http://www.w3.org/1999/xlink" />
+        </svg>
+      </a>
+      <a class="social-icons__links" href="https://www.linkedin.com/company/programiz" title="Programiz on Linkedin">
+        <svg class="programiz-icon programiz-icon--small">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#linkedin" xmlns:xlink="http://www.w3.org/1999/xlink" />
+        </svg>
+      </a>
+      <a class="social-icons__links" href="https://twitter.com/programiz" title="Programiz on Twitter">
+        <svg class="programiz-icon programiz-icon--small">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#twitter" xmlns:xlink="http://www.w3.org/1999/xlink" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</div></div>
+      
+  </div>
+<div id="block-programiz-static-delta237">
+  
+    
+      
+            <div><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKXT7MH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript></div>
+      
+  </div>
+<div id="block-programiz-static-delta287">
+  
+    
+      
+            <div><!-- Change the ad setting link. We usually recomend putting them in the footer of your website -->
+<!-- Change Consent Option FundingChoices -->
+
+<div id="fluid-privacy-opt-out-link" onmouseover="this.style.color='rgb(25, 103, 210)'; this.style.cursor='pointer'" onmouseout="this.style.color='#CCCCCC'; this.style.cursor='auto'"></div>
+<script>
+  const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
+  window.googlefc = window.googlefc || { callbackQueue: [] };
+  window.googlefc.ccpa = window.googlefc.ccpa || {}
+  window.googlefc.callbackQueue.push(
+    {
+      "CONSENT_API_READY": () => {
+        if (!privacyOptOutLink) {
+          return;
+        }
+        privacyOptOutLink.addEventListener("click", () => googlefc.showRevocationMessage());
+        !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+          if (success && tcData.gdprApplies) {
+            privacyOptOutLink.innerText = "Change GDPR Consent";
+            return;
+          }
+          if (googlefc.ccpa.InitialCcpaStatusEnum() === googlefc.ccpa.InitialCcpaStatusEnum.NOT_OPTED_OUT) {
+            window.googlefc.ccpa.overrideDnsLink = true;
+            privacyOptOutLink.innerText = "Don't sell or share my personal info";
+            privacyOptOutLink.addEventListener("click", () => googlefc.ccpa.openConfirmationDialog((optedOut) => {
+              if (optedOut) {
+                privacyOptOutLink.style.display = "none";
+              }
+            }));
+            return
+          }
+        });
+      }
+    });
+</script></div>
+      
+  </div>
+
+  </div>
+
+    </footer>
+  </main>
+
+  </div>
+
+    
+    <script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_uOfQpN6h-uKPcNbQZXZlIUTXnT_Ynh_1Rq62uk8xVTY.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=programiz&amp;include=eJxljmsKwzAMgy8UkiMFd6huihNvjssep1_Lysq6P7L8gZAuakilOayRxPm2wJ5xVKuBVVmQnTjxKuc_0kyPX1jD1ZSNanklFh1IDpCNHLlPtNYdNvhirXsRpK8LdwzbgLTfT9EZQlDRPFb0Tvwf2uQN_EtV4g"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileOnloadCallback&amp;render=explicit" defer async></script>
+<script src="/sites/default/files/js/js_k1qnreRHjAkvtX7GvezhdJgOpaB8I2G57iqEueO9Xak.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=programiz&amp;include=eJxljmsKwzAMgy8UkiMFd6huihNvjssep1_Lysq6P7L8gZAuakilOayRxPm2wJ5xVKuBVVmQnTjxKuc_0kyPX1jD1ZSNanklFh1IDpCNHLlPtNYdNvhirXsRpK8LdwzbgLTfT9EZQlDRPFb0Tvwf2uQN_EtV4g"></script>
+
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a66687181f42b421',t:'MTc5NjY3NzkzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a66687181f42b421',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

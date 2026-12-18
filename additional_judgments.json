@@ -1,0 +1,12 @@
+{
+ "q07/p_0245498951cfa6bb":{"grade":2,"reason":"The example unpacks (k, v) in a loop over d.items(), giving access to both parts of each entry."},
+ "q07/p_3bfb70322d7b91ba":{"grade":1,"reason":"popitem() provides both parts and supports destructive iteration, but removes each entry and gives no items() loop."},
+ "q07/p_460a7c868b217bc6":{"grade":0,"reason":"Reversing a sequence does not explain how to retrieve dictionary keys and values together."},
+ "q07/p_951787c53b74c644":{"grade":1,"reason":"Identifies items() as the source of key-value tuples but omits iteration and unpacking."},
+ "q07/p_0315b91a8c7b2532":{"grade":0,"reason":"The operation consumes pairs to update a dictionary and gives no guidance on retrieving pairs."},
+ "q07/p_1dd38e3c8eb7bfd4":{"grade":0,"reason":"Describes accepted inputs for changing dictionary contents and gives no traversal example."},
+ "q07/p_232bd74bd23db79f":{"grade":0,"reason":"Explains the inputs and return value of update(), which does not retrieve key-value pairs."},
+ "q07/p_58d173cfea5f8b95":{"grade":1,"reason":"Names the items() view of pairs but does not show how to loop over it."},
+ "q15/p_0c5b07b1f31d8f15":{"grade":1,"reason":"Explains why collections containing mutable objects may need copying and names deep copying, without showing how it works."},
+ "q15/p_fdb0cd5dd57a49d9":{"grade":0,"reason":"Only equates a standalone list copy with slicing and gives no guidance on copying a dictionary with nested values."}
+}

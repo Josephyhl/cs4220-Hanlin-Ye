@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python retrieval relevance judgments</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1000px;margin:24px auto;padding:0 20px;color:#183028;background:#f6f8f6}
+header{position:sticky;top:0;background:#f6f8f6;padding:12px 0;border-bottom:1px solid #ccd8ce;z-index:1}
+button,select,input{font:inherit;padding:8px;margin:4px;border:1px solid #8fa496;border-radius:5px;background:white}
+button{cursor:pointer}article{background:white;padding:20px;margin:18px 0;border:1px solid #d4ded6;border-radius:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 system-ui,sans-serif;color:#14221a}
+.meta{color:#56695c;font-size:14px}.reason{width:85%}#status{font-weight:600}
+</style>
+<header><h1>Relevance judgments</h1>
+<p>2 directly answers · 1 partly helps · 0 irrelevant. Judge the passage against the narrative.</p>
+<select id="queryFilter" aria-label="Choose query"></select>
+<button id="download">Download annotations.csv</button><input type="file" id="import" accept=".json" aria-label="Import saved review JSON">
+<button id="backup">Download review backup</button><span id="status"></span></header>
+<p>Grades are saved in this browser. Download the CSV when finished and keep a JSON backup when changing browsers. Retrieval methods and ranks are hidden.</p>
+<section id="query"></section><main id="rows"></main>
+<script>
+const rows=__ROWS__;
+const key='python-clir-'+rows.map(r=>r.query_id+r.passage_id).join('|');
+try{const saved=JSON.parse(localStorage.getItem(key)||'{}');rows.forEach(r=>Object.assign(r,saved[r.query_id+'|'+r.passage_id]||{}));}catch(e){}
+function save(){try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(rows.map(r=>[r.query_id+'|'+r.passage_id,{grade:r.grade,reason:r.reason}]))));}catch(e){}updateStatus();}
+function updateStatus(){const count=rows.filter(r=>['0','1','2'].includes(r.grade)).length;document.getElementById('status').textContent=count+' / '+rows.length+' judged';}
+const ids=[...new Set(rows.map(r=>r.query_id))];
+const filter=document.getElementById('queryFilter');
+ids.forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=id;filter.append(o)});
+function render(){
+ const selected=rows.filter(r=>r.query_id===filter.value),q=selected[0];
+ const info=document.getElementById('query');info.replaceChildren();
+ for(const text of [q.query,q.narrative]){const p=document.createElement('p');p.textContent=text;info.append(p);}
+ const main=document.getElementById('rows');main.replaceChildren();
+ selected.forEach((r,i)=>{
+  const card=document.createElement('article');
+  const h=document.createElement('h2');h.textContent='Passage '+(i+1)+' · '+r.language;card.append(h);
+  const meta=document.createElement('p');meta.className='meta';meta.textContent=r.title+' / '+r.section+' / '+r.passage_id;card.append(meta);
+  const pre=document.createElement('pre');pre.textContent=r.text;card.append(pre);
+  const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent='Open source';card.append(a);
+  const label=document.createElement('label');label.textContent=' Grade ';const sel=document.createElement('select');
+  for(const [value,text] of [['','Choose'],['0','0 — irrelevant'],['1','1 — partly relevant'],['2','2 — highly relevant']]){const o=document.createElement('option');o.value=value;o.textContent=text;sel.append(o);}
+  sel.value=r.grade;sel.onchange=()=>{r.grade=sel.value;save()};label.append(sel);card.append(label);
+  const input=document.createElement('input');input.className='reason';input.placeholder='Optional judgment note';input.value=r.reason;input.oninput=()=>{r.reason=input.value;save()};card.append(input);main.append(card);
+ });updateStatus();
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+document.getElementById('download').onclick=()=>{const fields=Object.keys(rows[0]),quote=s=>'"'+String(s??'').replaceAll('"','""')+'"';download('annotations.csv','\ufeff'+[fields,...rows.map(r=>fields.map(f=>r[f]))].map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
+document.getElementById('backup').onclick=()=>download('review_backup.json',JSON.stringify(rows),'application/json');
+document.getElementById('import').onchange=async(e)=>{try{const imported=JSON.parse(await e.target.files[0].text());const map=new Map(imported.map(r=>[r.query_id+'|'+r.passage_id,r]));rows.forEach(r=>{const old=map.get(r.query_id+'|'+r.passage_id);if(old){r.grade=old.grade;r.reason=old.reason||''}});save();render();}catch(error){alert('Could not import the JSON backup: '+error.message)}};
+filter.onchange=render;render();
+</script></html>
